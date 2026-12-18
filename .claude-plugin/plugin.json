@@ -1,7 +1,7 @@
 {
   "name": "dada-vibe-connector",
-  "version": "1.2.1",
-  "description": "Local MCP server for Logic Pro 12 & 13 and REAPER 7.86+ on Intel and Apple Silicon Macs: MIDI, instruments, plug-in parameters in Hz/dB/ms, automation and mixing through the separately installed Dada Vibe Connector app.",
+  "version": "2.0.604",
+  "description": "Local MCP server for Logic Pro 12 & 13, Ableton Live, Bitwig Studio, Cubase, Nuendo, FL Studio, REAPER and Pro Tools on macOS & Windows: MIDI, MPE v1.0, instruments, plug-in parameters in Hz/dB/ms, automation and mixing through the Dada Vibe Connector 2.0 app.",
   "author": {
     "name": "Dada Vibe",
     "email": "info@dadavibe.com",
@@ -10,7 +10,14 @@
   "license": "MIT",
   "keywords": [
     "logic-pro",
+    "ableton-live",
+    "bitwig",
+    "cubase",
+    "nuendo",
+    "fl-studio",
     "reaper",
+    "pro-tools",
+    "mpe",
     "mcp",
     "mcp-server",
     "model-context-protocol",
@@ -18,9 +25,10 @@
     "daw",
     "midi",
     "mixing",
-    "macos"
+    "macos",
+    "windows"
   ],
   "icon": ".claude-plugin/icon.png",
-  "homepage": "https://dadavibe.com/logic/",
+  "homepage": "https://dadavibe.com/",
   "repository": "https://github.com/dadavibe/dada-vibe-connector"
 }
