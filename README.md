@@ -84,27 +84,19 @@ Use text instructions, or voice when your MCP client supports it, to work direct
 
 Client setup notes: [Claude Desktop](docs/claude-desktop.md) · [ChatGPT / Codex](docs/chatgpt.md) · [Google Antigravity](docs/google-antigravity.md) · [VS Code (Codex, Claude Code)](docs/vscode-copilot.md)
 
-## Claude plugin & local MCP configuration
+## 1-Click AI Client Installation
 
-This repository also provides a lightweight Claude plugin manifest that points to the locally installed macOS app:
-
-```
-/plugin marketplace add dadavibe/dada-vibe-connector
-/plugin install dada-vibe-connector@dada-vibe
-```
-
-In **Connector 2.0**, clicking **Connect** inside the Dada Vibe Connector app automatically configures your local MCP client (`dada_vibe_connector` Chameleon gateway). For manual macOS stdio configuration, the legacy forwarder path `/Applications/Dada Vibe Connector.app/Contents/Resources/payload/bin/start-mcp` remains supported:
-
-```json
-{
-  "mcpServers": {
-    "dada-vibe-connector": {
-      "command": "/Applications/Dada Vibe Connector.app/Contents/Resources/payload/bin/start-mcp",
-      "args": []
-    }
-  }
-}
-```
+- **Claude Desktop (`.mcpb` 1-Click Extension, macOS & Windows 11):** Download [`DadaVibeConnector.mcpb`](https://updates.dadavibe.com/connector/DadaVibeConnector.mcpb) and open it in **Claude Desktop → Settings → Extensions**.
+- **Google Antigravity:**
+  ```bash
+  agy plugin install https://github.com/dadavibe/dada-vibe-connector
+  ```
+- **Claude Code:**
+  ```text
+  /plugin marketplace add dadavibe/dada-vibe-connector
+  /plugin install dada-vibe-connector@dada-vibe
+  ```
+- **Inside Dada Vibe Connector 2.0:** Open the app, choose your DAW, and click **Add to Claude / ChatGPT & Codex / Antigravity / Cherry Studio** — it configures your local MCP client automatically in one click.
 
 ## Privacy Policy
 

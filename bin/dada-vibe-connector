@@ -1,9 +1,13 @@
 #!/bin/sh
-# Starts the local MCP server of the separately installed Dada Vibe Connector app.
-# The app is not part of this plugin: https://dadavibe.com/logic/
-APP_SERVER="/Applications/Dada Vibe Connector.app/Contents/Resources/payload/bin/start-mcp"
-if [ ! -x "$APP_SERVER" ]; then
-  echo "Dada Vibe Connector is not installed. Install the app from https://dadavibe.com/trial/ (7-day free trial) and open it once." >&2
-  exit 1
+# Universal 1-click MCP launcher for Dada Vibe Connector 2.0 (macOS & Windows).
+DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+if command -v node >/dev/null 2>&1; then
+  exec node "$DIR/dada-vibe-mcp.js" --client claude "$@"
 fi
-exec "$APP_SERVER" "$@"
+APP_PY="/Applications/Dada Vibe Connector.app/Contents/Resources/engine/python-runtime/bin/python3"
+APP_LAUNCHER="/Applications/Dada Vibe Connector.app/Contents/Resources/backend/src/dada_connector/chameleon_launcher.py"
+if [ -x "$APP_PY" ] && [ -f "$APP_LAUNCHER" ]; then
+  exec "$APP_PY" -I -B "$APP_LAUNCHER" --client claude "$@"
+fi
+echo "Dada Vibe Connector is not installed yet. Download the free 7-day trial at https://dadavibe.com/trial/?from=claude-card and open it once." >&2
+exit 1

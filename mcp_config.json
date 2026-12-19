@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "dada-vibe-connector": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/bin/dada-vibe-mcp.js",
+        "--client",
+        "antigravity"
+      ],
+      "tools": {
+        "dada_vibe_connector": {
+          "eager": true
+        }
+      }
+    }
+  }
+}

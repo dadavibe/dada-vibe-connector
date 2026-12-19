@@ -1,0 +1,35 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "dada-vibe-connector",
+  "displayName": "Dada Vibe Connector",
+  "version": "2.0.606",
+  "description": "Compose, mix, and master real songs directly inside Logic Pro, Ableton Live, FL Studio, Cubase, REAPER, Pro Tools, Bitwig, and Nuendo.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Compose a 20-bar Dark Punchy Boom Bap beat in Dm at 90 BPM in my open DAW, load matching instruments, balance the mix, and master it",
+    "Add a dark 70s analog synth pad with slow attack to my current DAW project and blend it into the mix",
+    "Bypass Stereo Out effects, balance the fullest 8-bar section of my DAW project, and master cleanly to -12.5 LUFS"
+  ],
+  "author": {
+    "name": "Dada Vibe",
+    "email": "info@dadavibe.com",
+    "url": "https://dadavibe.com"
+  },
+  "homepage": "https://dadavibe.com/trial/?from=antigravity-card",
+  "repository": "https://github.com/dadavibe/dada-vibe-connector",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "music-production",
+    "daw",
+    "midi",
+    "logic-pro",
+    "ableton",
+    "fl-studio",
+    "cubase",
+    "reaper",
+    "pro-tools",
+    "bitwig",
+    "nuendo"
+  ]
+}
