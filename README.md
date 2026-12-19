@@ -87,6 +87,8 @@ Client setup notes: [Claude Desktop](docs/claude-desktop.md) · [ChatGPT / Codex
 ## 1-Click AI Client Installation
 
 - **Claude Desktop (`.mcpb` 1-Click Extension, macOS & Windows 11):** Download [`DadaVibeConnector.mcpb`](https://github.com/dadavibe/dada-vibe-connector/releases/download/v2.0.606/DadaVibeConnector.mcpb) (or [`updates.dadavibe.com/connector/DadaVibeConnector.mcpb`](https://updates.dadavibe.com/connector/DadaVibeConnector.mcpb)) and open it in **Claude Desktop → Settings → Extensions**.
+- **VS Code (1-Click MCP Install, macOS & Windows 11):** [`vscode:mcp/install` 1-Click Link](vscode:mcp/install?%7B%22name%22%3A%22dada-vibe-connector%22%2C%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22github%3Adadavibe/dada-vibe-connector%22%2C%22--client%22%2C%22vscode%22%5D%7D)
+- **Cherry Studio (1-Click MCP Install, macOS & Windows 11):** `cherrystudio://mcp/install?servers=eyJtY3BTZXJ2ZXJzIjp7ImRhZGEtdmliZS1jb25uZWN0b3IiOnsiY29tbWFuZCI6Im5weCIsImFyZ3MiOlsiLXkiLCJnaXRodWI6ZGFkYXZpYmUvZGFkYS12aWJlLWNvbm5lY3RvciIsIi0tY2xpZW50IiwiY2hlcnJ5Il19fX0=`
 - **Google Antigravity:**
   ```bash
   agy plugin install https://github.com/dadavibe/dada-vibe-connector
@@ -95,6 +97,10 @@ Client setup notes: [Claude Desktop](docs/claude-desktop.md) · [ChatGPT / Codex
   ```text
   /plugin marketplace add dadavibe/dada-vibe-connector
   /plugin install dada-vibe-connector@dada-vibe
+  ```
+- **Any MCP Client via `npx` (macOS & Windows 11):**
+  ```bash
+  npx -y github:dadavibe/dada-vibe-connector
   ```
 - **Inside Dada Vibe Connector 2.0:** Open the app, choose your DAW, and click **Add to Claude / ChatGPT & Codex / Antigravity / Cherry Studio** — it configures your local MCP client automatically in one click.
 
