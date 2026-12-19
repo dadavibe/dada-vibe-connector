@@ -16,6 +16,7 @@ const readline = require('node:readline');
 const TOOL_NAME = 'dada_vibe_connector';
 const INIT_ID = 'dada-chameleon-init';
 const SERVER_VERSION = '2.0.608';
+const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
 
 const SUPPORTED_DAW_ENUM = [
   'pro_tools',
@@ -29,60 +30,84 @@ const SUPPORTED_DAW_ENUM = [
   'fl_studio',
 ];
 
+const TOPIC_GUIDES = {
+  overview:
+    'Standard studio order: verify connection (dada_get_status), create tracks/buses (dada_manage_tracks), compose MIDI/MPE (dada_compose_midi), load instruments & FX (dada_manage_plugins), balance levels & sidechain (dada_mix_channels), measure spectrum/LUFS (dada_analyze_audio), and master last (dada_master_output).',
+  setup:
+    'Install and launch Dada Vibe Connector 2.0 on macOS 15+ or Windows 11, pick your DAW in the top dropdown, grant requested OS permissions, and keep the Connector window open in the background. Live DAW calls authenticate automatically over local IPC.',
+  composition:
+    'Use dada_compose_midi to generate musical parts or full multi-track section blueprints up to 512 bars (with optional MPE v1.0 pitch bend, slide, and pressure curves). Use dada_edit_midi_clips to read, write, transpose, quantize, crop, or export existing clips.',
+  mixing:
+    'Create buses and returns in dada_manage_tracks, then set channel volume_db, relative delta_db, pan, send_db, and sidechain compression/ducking in dada_mix_channels. Write parameter/volume/pan/send curves via dada_manage_automation.',
+  plugins:
+    'Use dada_manage_plugins to search installed AU, VST3, CLAP, AAX, and native devices, load or reorder inserts, switch presets, inspect learned parameter maps, and write values in real musical units (Hz, dB, ms, %, or enum labels).',
+  mastering:
+    'Mix first, master last. Use dada_analyze_audio to measure 31-band spectral balance, integrated LUFS, and True Peak over a bounded 8-bar loudest section (chorus/drop), then call dada_master_output to target -14 LUFS (streaming) or -8 to -6 LUFS (club) while preserving mix balance.',
+};
+
 const DAW_GUIDES = {
   pro_tools: {
     name: 'Avid Pro Tools',
     platforms: ['macOS 15+', 'Windows 11'],
     bridge: 'Native PTSL (Pro Tools Scripting Library) gRPC bridge',
-    highlights: 'Track/bus/send creation, MIDI and audio clip management, plug-in loading (AAX), mixer levels, bounce/export and LUFS/spectral analysis.',
+    highlights:
+      'Track/bus/send creation, MIDI and audio clip management, AAX plug-in loading, mixer levels, bounce/export, and LUFS/spectral analysis.',
   },
   logic_pro_13: {
     name: 'Apple Logic Pro 13',
     platforms: ['macOS 15+ (Apple Silicon)'],
     bridge: 'Dedicated fast native macOS profile',
-    highlights: 'Multi-track MIDI writing, Audio Units plug-ins & preset maps in Hz/dB/ms, mixer routing, Aux sends, MPE v1.0, and output-chain LUFS/True Peak mastering.',
+    highlights:
+      'Multi-track MIDI writing, Audio Units plug-ins & preset maps in Hz/dB/ms, mixer routing, Aux sends, MPE v1.0, and output-chain LUFS/True Peak mastering.',
   },
   logic_pro_12: {
     name: 'Apple Logic Pro 12',
     platforms: ['macOS 15+ (Apple Silicon & Intel)'],
     bridge: 'Dedicated macOS profile for Logic Pro 12.4+',
-    highlights: 'Full MIDI composition, Audio Units parameter control, mixer/sends, spectral mix analysis and mastering workflows.',
+    highlights:
+      'Full MIDI composition, Audio Units parameter control, mixer/sends, spectral mix analysis, and mastering workflows.',
   },
   ableton_live: {
-    name: 'Ableton Live 11 & 12',
+    name: 'Ableton Live 12',
     platforms: ['macOS 15+', 'Windows 11'],
     bridge: 'Native Python Remote Script (all editions, no Max for Live required)',
-    highlights: 'Session & Arrangement clips, Rack macros, Drum Rack pad mixing, native Compressor sidechain & tempo-synced ducking, AU/VST3 plug-ins, PDC scan/fix, audio analysis and mastering.',
+    highlights:
+      'Session & Arrangement clips, Rack macros, Drum Rack pad mixing, native Compressor sidechain & tempo-synced ducking, AU/VST3 plug-ins, PDC scan/fix, audio analysis, and mastering.',
   },
   reaper: {
     name: 'Cockos REAPER 7.86+',
     platforms: ['macOS 15+', 'Windows 11'],
     bridge: 'Native Lua ReaScript bridge',
-    highlights: 'Fast multi-track MIDI/audio editing, VST3/AU/CLAP/JSFX parameter learning and real-unit control, envelopes, routing, rendering, and LUFS mastering.',
+    highlights:
+      'Fast multi-track MIDI/audio editing, VST3/AU/CLAP/JSFX parameter learning and real-unit control, automation envelopes, routing, rendering, and LUFS mastering.',
   },
   bitwig_studio: {
     name: 'Bitwig Studio 6.1+',
     platforms: ['macOS 15+', 'Windows 11'],
     bridge: 'Native Controller Script bridge',
-    highlights: 'Clip launcher & arranger control, device chains, modulators, mixer routing, MIDI composition, and audio analysis.',
+    highlights:
+      'Clip launcher & arranger control, device chains, modulators, mixer routing, MIDI composition, and audio analysis.',
   },
   cubase: {
     name: 'Steinberg Cubase 14–16',
     platforms: ['macOS 15+', 'Windows 11'],
     bridge: 'MIDI Remote API v1 + CoreMIDI/WinMM SysEx & .dawproject bridge',
-    highlights: 'Tracks, transport, mixer channels, MIDI composition, VST3 plug-in control, and reference/LUFS audio workflows.',
+    highlights:
+      'Tracks, transport, mixer channels, MIDI composition, VST3 plug-in control, and reference/LUFS audio workflows.',
   },
   nuendo: {
     name: 'Steinberg Nuendo 13–15',
     platforms: ['macOS 15+', 'Windows 11'],
     bridge: 'MIDI Remote API v1 + SysEx & .dawproject bridge',
-    highlights: 'Post-production and music track/mixer control, MIDI sketching, plug-ins, and loudness metering.',
+    highlights:
+      'Post-production and music track/mixer control, MIDI sketching, plug-ins, and loudness metering.',
   },
   fl_studio: {
-    name: 'Image-Line FL Studio 2024–2026',
+    name: 'Image-Line FL Studio 2025 / 2026',
     platforms: ['macOS 15+', 'Windows 11'],
     bridge: 'Native MIDI Scripting bridge',
-    highlights: 'Channel Rack, Piano Roll MIDI patterns, Mixer inserts/routing, transport, and mastering loudness checks.',
+    highlights:
+      'Channel Rack, Piano Roll MIDI patterns, Mixer inserts/routing, transport, and mastering loudness checks.',
   },
 };
 
@@ -90,7 +115,7 @@ const STANDALONE_TOOLS = [
   {
     name: 'dada_get_status',
     description:
-      'Inspect local Dada Vibe Connector bridge status, active DAW profile, platform diagnostics, and supported DAWs. Call this first to verify whether the companion desktop app is running and connected to a DAW.',
+      'Inspect local Dada Vibe Connector bridge status, active DAW profile, platform diagnostics, and supported DAWs. Call this first; works even before the companion desktop app is launched.',
     annotations: {
       title: 'Get Bridge & DAW Status',
       readOnlyHint: true,
@@ -112,7 +137,7 @@ const STANDALONE_TOOLS = [
   {
     name: 'dada_get_daw_guide',
     description:
-      'Return the working rules, bridge architecture, supported workflows, and genre/mixing guidance for a specific DAW. Use this before writing MIDI, loading plug-ins, mixing, or mastering.',
+      'Return working rules, bridge architecture, and topic-specific studio guidance for a supported DAW profile. Works offline and online; call before composing, mixing, loading plug-ins, or mastering.',
     annotations: {
       title: 'Get DAW Workflow Guide',
       readOnlyHint: true,
@@ -127,12 +152,12 @@ const STANDALONE_TOOLS = [
         daw: {
           type: 'string',
           enum: SUPPORTED_DAW_ENUM,
-          description: 'Target DAW profile to inspect. Omit to list all supported macOS and Windows 11 DAW profiles.',
+          description: 'Target DAW profile to inspect. Omit to list all 9 supported macOS and Windows 11 profiles.',
         },
         topic: {
           type: 'string',
           enum: ['overview', 'setup', 'composition', 'mixing', 'plugins', 'mastering'],
-          description: 'Focused workflow topic to retrieve.',
+          description: 'Focused workflow topic to retrieve (default: overview).',
         },
       },
     },
@@ -140,11 +165,11 @@ const STANDALONE_TOOLS = [
   {
     name: 'dada_manage_session',
     description:
-      'Inspect open DAW project metadata or perform project-level lifecycle actions (create a new project/set, save, or save as). Do not use this for track or clip edits.',
+      'Inspect open DAW project metadata or run project-level lifecycle actions (create a new project, save, or save_as to file_path). Requires the Dada Vibe Connector desktop app; mutating actions require confirmed: true.',
     annotations: {
       title: 'Manage DAW Session',
       readOnlyHint: false,
-      destructiveHint: false,
+      destructiveHint: true,
       idempotentHint: false,
       openWorldHint: false,
     },
@@ -156,20 +181,20 @@ const STANDALONE_TOOLS = [
         action: {
           type: 'string',
           enum: ['inspect', 'new_project', 'save', 'save_as'],
-          description: 'Session-level action to run.',
+          description: 'Project-level action to run.',
         },
         daw: {
           type: 'string',
           enum: SUPPORTED_DAW_ENUM,
-          description: 'Optional DAW profile check; must match the active DAW in Dada Vibe Connector.',
+          description: 'Optional DAW profile assertion matching the active DAW in Dada Vibe Connector.',
         },
         file_path: {
           type: 'string',
-          description: 'Absolute destination path required when action is save_as.',
+          description: 'Absolute destination project file path (required when action is save_as).',
         },
         confirmed: {
           type: 'boolean',
-          description: 'Set true to confirm state-changing project operations.',
+          description: 'Must be true for new_project, save, or save_as; omitted or false refuses writes.',
         },
       },
     },
@@ -177,9 +202,9 @@ const STANDALONE_TOOLS = [
   {
     name: 'dada_manage_tracks',
     description:
-      'List, create, rename, duplicate, delete, mute, solo, record-arm, colorize, group, freeze, bounce-in-place, or route MIDI, audio, bus, and return tracks in the open DAW session.',
+      'List, create (MIDI, audio, bus, return), rename, duplicate, delete, colorize, mute, solo, record-arm, group, freeze, bounce-in-place, or route DAW tracks. Use dada_manage_plugins to load instruments or FX, and dada_mix_channels for faders and sends. Requires the desktop app; writes require confirmed: true.',
     annotations: {
-      title: 'Manage DAW Tracks & Routing',
+      title: 'Manage Tracks, Buses & Routing',
       readOnlyHint: false,
       destructiveHint: true,
       idempotentHint: false,
@@ -201,43 +226,54 @@ const STANDALONE_TOOLS = [
             'mute',
             'solo',
             'arm',
+            'color',
             'colorize',
             'set_routing',
             'group',
             'freeze',
             'bounce_in_place',
           ],
-          description: 'Track management action to perform.',
+          description: 'Track structure or routing action to perform.',
         },
         track_index: {
           type: 'integer',
           minimum: 0,
-          description: 'Zero-based track index in the active DAW session.',
+          description: 'Zero-based target track index.',
         },
         track_name: {
           type: 'string',
-          description: 'Track name to match or assign when creating/renaming.',
+          description: 'Existing track name to match, or name for a newly created track/bus/group.',
+        },
+        new_name: {
+          type: 'string',
+          description: 'Replacement name when action is rename or duplicate.',
         },
         kind: {
           type: 'string',
           enum: ['midi', 'audio', 'bus', 'return'],
           description: 'Track type when action is create.',
         },
-        enabled: {
-          type: 'boolean',
-          description: 'Toggle state for mute, solo, or arm actions.',
-        },
-        instrument: {
+        color: {
           type: 'string',
-          description: 'Optional instrument or plug-in name to load when creating a MIDI track.',
+          pattern: '^#[0-9A-Fa-f]{6}$',
+          description: 'Hex track color (e.g. "#47A8FF") when action is color.',
+        },
+        member_track_indices: {
+          type: 'array',
+          items: { type: 'integer', minimum: 0 },
+          description: 'Zero-based track indices to bundle when action is group or routing multiple sources to a bus.',
         },
         output_bus: {
           type: 'string',
           description: 'Destination bus or group name when action is set_routing.',
         },
+        enabled: {
+          type: 'boolean',
+          description: 'Toggle state for mute, solo, arm, or freeze.',
+        },
         confirmed: {
           type: 'boolean',
-          description: 'Set true to confirm mutating or destructive track operations.',
+          description: 'Must be true for mutating or destructive actions; omitted or false refuses writes.',
         },
       },
     },
@@ -245,7 +281,7 @@ const STANDALONE_TOOLS = [
   {
     name: 'dada_compose_midi',
     description:
-      'Generate musical MIDI arrangements, individual instrument parts, harmonic chord progressions, or full multi-track section blueprints (up to 512 bars) with optional MPE expressive curves (pitch bend, slide, pressure). Use dada_edit_midi_clips to modify existing clips.',
+      'Generate new musical MIDI parts (drums, bass, chords, melody, guitar, strings, brass, acid, percussion, transitions) or multi-track section blueprints up to 512 bars, with optional MPE v1.0 expressive curves. Use dada_edit_midi_clips to inspect or edit existing clips. Requires the desktop app; writing directly to a track requires confirmed: true.',
     annotations: {
       title: 'Compose MIDI & MPE Parts',
       readOnlyHint: false,
@@ -273,11 +309,11 @@ const STANDALONE_TOOLS = [
             'percussion',
             'transition',
           ],
-          description: 'Musical part or full multi-track section blueprint to generate.',
+          description: 'Musical part or multi-track section blueprint to compose.',
         },
         genre: {
           type: 'string',
-          description: 'Target musical genre or style (e.g. techno, house, trap, dnb, cinematic, hyperpop).',
+          description: 'Musical genre or style (e.g. techno, house, trap, dnb, cinematic, hyperpop).',
         },
         musical_key: {
           type: 'string',
@@ -297,7 +333,7 @@ const STANDALONE_TOOLS = [
         track_index: {
           type: 'integer',
           minimum: 0,
-          description: 'Optional target track index to write the composed MIDI clip into.',
+          description: 'Optional zero-based destination MIDI track index.',
         },
         mpe: {
           type: 'boolean',
@@ -305,7 +341,7 @@ const STANDALONE_TOOLS = [
         },
         confirmed: {
           type: 'boolean',
-          description: 'Set true when writing directly to a DAW track.',
+          description: 'Must be true when writing directly into a DAW track.',
         },
       },
     },
@@ -313,9 +349,9 @@ const STANDALONE_TOOLS = [
   {
     name: 'dada_edit_midi_clips',
     description:
-      'Read, write, transpose, quantize, crop, duplicate, delete, or export existing MIDI clips/regions and draw clip or track automation envelopes. Use dada_compose_midi to generate new musical parts.',
+      'List, read, write, transpose, quantize, crop, duplicate, delete, or export existing MIDI clips/regions. Use dada_compose_midi to generate new musical parts and dada_manage_automation for envelopes. Requires the desktop app; writes require confirmed: true.',
     annotations: {
-      title: 'Edit MIDI Clips & Automation',
+      title: 'Edit Existing MIDI Clips',
       readOnlyHint: false,
       destructiveHint: true,
       idempotentHint: false,
@@ -338,11 +374,9 @@ const STANDALONE_TOOLS = [
             'duplicate_loop',
             'crop',
             'delete_clip',
-            'set_envelope',
-            'clear_envelope',
             'export_midi',
           ],
-          description: 'MIDI clip or automation editing action.',
+          description: 'MIDI clip inspection or editing action.',
         },
         track_index: {
           type: 'integer',
@@ -354,6 +388,31 @@ const STANDALONE_TOOLS = [
           minimum: 0,
           description: 'Zero-based clip or slot index on the track.',
         },
+        notes: {
+          type: 'array',
+          description: 'MIDI note events to write when action is write_notes.',
+          items: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['pitch', 'start_beats', 'duration_beats'],
+            properties: {
+              pitch: { type: 'integer', minimum: 0, maximum: 127, description: 'MIDI note number (0–127).' },
+              start_beats: { type: 'number', minimum: 0, description: 'Note start offset in beats.' },
+              duration_beats: { type: 'number', exclusiveMinimum: 0, description: 'Note length in beats.' },
+              velocity: { type: 'integer', minimum: 1, maximum: 127, description: 'MIDI velocity (1–127).' },
+            },
+          },
+        },
+        start_beats: {
+          type: 'number',
+          minimum: 0,
+          description: 'Range start in beats for crop or clear_notes.',
+        },
+        length_beats: {
+          type: 'number',
+          exclusiveMinimum: 0,
+          description: 'Range length in beats for crop or clear_notes.',
+        },
         semitones: {
           type: 'integer',
           minimum: -48,
@@ -363,11 +422,90 @@ const STANDALONE_TOOLS = [
         quantize_grid: {
           type: 'string',
           enum: ['1/4', '1/8', '1/8t', '1/16', '1/16t', '1/32'],
-          description: 'Rhythmic grid for quantize.',
+          description: 'Rhythmic grid when action is quantize.',
+        },
+        export_path: {
+          type: 'string',
+          description: 'Absolute destination .mid path when action is export_midi.',
         },
         confirmed: {
           type: 'boolean',
-          description: 'Set true to confirm modifying or deleting MIDI clip data.',
+          description: 'Must be true for mutating or destructive clip operations.',
+        },
+      },
+    },
+  },
+  {
+    name: 'dada_manage_automation',
+    description:
+      'Create, update, or clear clip and track automation envelopes for volume, pan, FX sends, or plug-in parameters. Requires the desktop app; writes require confirmed: true.',
+    annotations: {
+      title: 'Manage Track & Clip Automation',
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: false,
+    },
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['action', 'track_index', 'target'],
+      properties: {
+        action: {
+          type: 'string',
+          enum: ['set_envelope', 'clear_envelope'],
+          description: 'Write or clear automation points.',
+        },
+        track_index: {
+          type: 'integer',
+          minimum: 0,
+          description: 'Zero-based target track index.',
+        },
+        clip_index: {
+          type: 'integer',
+          minimum: 0,
+          description: 'Optional zero-based clip index for clip-local envelopes.',
+        },
+        target: {
+          type: 'string',
+          enum: ['volume', 'pan', 'send', 'plugin_parameter'],
+          description: 'Automation lane target.',
+        },
+        device_index: {
+          type: 'integer',
+          minimum: 0,
+          description: 'Zero-based insert slot index when target is plugin_parameter.',
+        },
+        param_name: {
+          type: 'string',
+          description: 'Plug-in parameter name when target is plugin_parameter.',
+        },
+        send_index: {
+          type: 'integer',
+          minimum: 0,
+          description: 'Zero-based FX send index when target is send.',
+        },
+        mode: {
+          type: 'string',
+          enum: ['curve', 'step'],
+          description: 'Interpolation mode between envelope points.',
+        },
+        points: {
+          type: 'array',
+          description: 'Ordered breakpoint list when action is set_envelope.',
+          items: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['time_beats', 'value'],
+            properties: {
+              time_beats: { type: 'number', minimum: 0, description: 'Point time in beats.' },
+              value: { type: 'number', description: 'Normalized (0..1) or parameter-unit target value.' },
+            },
+          },
+        },
+        confirmed: {
+          type: 'boolean',
+          description: 'Must be true to write or clear automation.',
         },
       },
     },
@@ -375,11 +513,11 @@ const STANDALONE_TOOLS = [
   {
     name: 'dada_control_transport',
     description:
-      'Read transport state or control playback, bounded metered playback, recording, tempo (BPM), time signature, loop/cycle brace, metronome, timeline markers/cue points, and undo/redo.',
+      'Read transport state or control playback, bounded metered playback, recording, tempo (BPM), time signature, loop/cycle range, metronome, timeline markers/cue points, and undo/redo. Requires the desktop app; state changes require confirmed: true.',
     annotations: {
       title: 'Control DAW Transport & Markers',
       readOnlyHint: false,
-      destructiveHint: false,
+      destructiveHint: true,
       idempotentHint: false,
       openWorldHint: false,
     },
@@ -414,6 +552,17 @@ const STANDALONE_TOOLS = [
           maximum: 300,
           description: 'Project tempo in BPM when action is set_tempo.',
         },
+        time_signature_numerator: {
+          type: 'integer',
+          minimum: 1,
+          maximum: 32,
+          description: 'Time signature numerator (e.g. 4 in 4/4) when action is set_signature.',
+        },
+        time_signature_denominator: {
+          type: 'integer',
+          enum: [2, 4, 8, 16],
+          description: 'Time signature denominator (e.g. 4 in 4/4) when action is set_signature.',
+        },
         start_bar: {
           type: 'integer',
           minimum: 1,
@@ -423,7 +572,7 @@ const STANDALONE_TOOLS = [
           type: 'integer',
           minimum: 1,
           maximum: 128,
-          description: 'Bar span for play_bounded, record, or set_loop.',
+          description: 'Bar count for play_bounded, record, or set_loop.',
         },
         marker_name: {
           type: 'string',
@@ -435,7 +584,7 @@ const STANDALONE_TOOLS = [
         },
         confirmed: {
           type: 'boolean',
-          description: 'Set true to confirm transport changes or recording.',
+          description: 'Must be true for mutating transport actions, recording, or undo/redo.',
         },
       },
     },
@@ -443,11 +592,11 @@ const STANDALONE_TOOLS = [
   {
     name: 'dada_mix_channels',
     description:
-      'Inspect mixer channel state and real-time Peak/RMS meters, adjust track or master volume (dB) and stereo pan, configure FX sends, build audio buses, balance mix faders, or apply sidechain ducking.',
+      'Read mixer channel state and instant Peak/RMS meters, set absolute volume_db or relative delta_db, adjust stereo pan, set FX send_db, balance mix faders, or configure native/tempo-synced sidechain compression and ducking. Create buses in dada_manage_tracks, analyze spectra in dada_analyze_audio, and shift master headroom in dada_master_output. Requires the desktop app; writes require confirmed: true.',
     annotations: {
-      title: 'Mix Channels, Buses & Sidechain',
+      title: 'Mix Channels, Sends & Sidechain',
       readOnlyHint: false,
-      destructiveHint: false,
+      destructiveHint: true,
       idempotentHint: false,
       openWorldHint: false,
     },
@@ -461,18 +610,15 @@ const STANDALONE_TOOLS = [
           enum: [
             'get_channel',
             'read_meters',
-            'measure_mix',
             'set_volume',
             'adjust_volume',
-            'shift_all',
             'set_pan',
             'set_send',
-            'create_bus',
             'balance_mix',
             'sidechain_route',
             'sidechain_duck',
           ],
-          description: 'Mixer or sidechain operation to run.',
+          description: 'Mixer channel, send, or sidechain action.',
         },
         track_index: {
           type: 'integer',
@@ -487,7 +633,13 @@ const STANDALONE_TOOLS = [
           type: 'number',
           minimum: -96,
           maximum: 12,
-          description: 'Target fader level in dB (set_volume) or relative offset in dB (adjust_volume / shift_all).',
+          description: 'Absolute target fader level in dB when action is set_volume.',
+        },
+        delta_db: {
+          type: 'number',
+          minimum: -48,
+          maximum: 24,
+          description: 'Relative level change in dB when action is adjust_volume.',
         },
         pan: {
           type: 'number',
@@ -500,9 +652,37 @@ const STANDALONE_TOOLS = [
           minimum: 0,
           description: 'Zero-based FX send slot index when action is set_send.',
         },
+        send_db: {
+          type: 'number',
+          minimum: -96,
+          maximum: 12,
+          description: 'Target FX send level in dB when action is set_send.',
+        },
+        sidechain_source_track_index: {
+          type: 'integer',
+          minimum: 0,
+          description: 'Zero-based trigger track index (e.g. Kick) for sidechain_route or sidechain_duck.',
+        },
+        sidechain_threshold_db: {
+          type: 'number',
+          minimum: -60,
+          maximum: 0,
+          description: 'Compressor threshold in dB for sidechain_route.',
+        },
+        sidechain_ratio: {
+          type: 'number',
+          minimum: 1,
+          maximum: 20,
+          description: 'Compressor ratio (e.g. 4.0 for 4:1) for sidechain_route.',
+        },
+        sidechain_depth: {
+          type: 'string',
+          enum: ['light', 'medium', 'heavy'],
+          description: 'Ducking depth preset for sidechain_duck.',
+        },
         confirmed: {
           type: 'boolean',
-          description: 'Set true to confirm mixer writes.',
+          description: 'Must be true for mutating mixer or sidechain operations.',
         },
       },
     },
@@ -510,9 +690,9 @@ const STANDALONE_TOOLS = [
   {
     name: 'dada_manage_plugins',
     description:
-      'Search installed Audio Units, VST3, CLAP, AAX, and native DAW devices, load/move/bypass/remove plug-ins, switch presets, inspect parameter maps, and set parameters in real units (Hz, dB, ms, %, or enum labels).',
+      'Search installed AU, VST3, CLAP, AAX, and native DAW instruments/effects, load/reorder/enable/disable/remove inserts, switch presets, inspect learned parameter maps, set parameters in real units (Hz, dB, ms, %, enum labels), and save/apply chain recipes. Requires the desktop app; writes require confirmed: true.',
     annotations: {
-      title: 'Manage DAW Plug-ins & Parameters',
+      title: 'Manage Plug-ins, Presets & Parameters',
       readOnlyHint: false,
       destructiveHint: true,
       idempotentHint: false,
@@ -531,7 +711,7 @@ const STANDALONE_TOOLS = [
             'load_device',
             'delete_device',
             'move_device',
-            'bypass_device',
+            'set_enabled',
             'list_presets',
             'set_preset',
             'get_parameters',
@@ -540,7 +720,7 @@ const STANDALONE_TOOLS = [
             'save_recipe',
             'apply_recipe',
           ],
-          description: 'Plug-in catalog, chain, preset, or parameter action.',
+          description: 'Plug-in catalog, chain, preset, recipe, or parameter action.',
         },
         track_index: {
           type: 'integer',
@@ -556,25 +736,43 @@ const STANDALONE_TOOLS = [
           minimum: 0,
           description: 'Zero-based insert slot index on the track or master bus.',
         },
+        target_position: {
+          type: 'integer',
+          minimum: 0,
+          description: 'Destination zero-based insert slot index when action is move_device or load_device.',
+        },
+        target_track_index: {
+          type: 'integer',
+          minimum: 0,
+          description: 'Optional destination track index when moving a device across tracks.',
+        },
         query: {
           type: 'string',
           description: 'Plug-in, vendor, or preset search text.',
+        },
+        preset_name: {
+          type: 'string',
+          description: 'Explicit preset name to load when action is set_preset.',
+        },
+        recipe_name: {
+          type: 'string',
+          description: 'Chain recipe identifier when action is save_recipe or apply_recipe.',
         },
         param_name: {
           type: 'string',
           description: 'Parameter name to inspect or set (e.g. "Cutoff", "Threshold", "Ratio").',
         },
-        map_value: {
+        value: {
           type: 'string',
-          description: 'Target parameter value in real units or enum label (e.g. "120 Hz", "-3.5 dB", "4:1").',
+          description: 'Target parameter value in real units or enum label (e.g. "120 Hz", "-3.5 dB", "4:1") when action is set_parameter.',
         },
-        bypass: {
+        enabled: {
           type: 'boolean',
-          description: 'Bypass state when action is bypass_device.',
+          description: 'True to enable (active), false to bypass when action is set_enabled.',
         },
         confirmed: {
           type: 'boolean',
-          description: 'Set true to confirm loading, deleting, or editing plug-ins.',
+          description: 'Must be true to load, move, delete, bypass, or edit plug-ins and recipes.',
         },
       },
     },
@@ -582,10 +780,10 @@ const STANDALONE_TOOLS = [
   {
     name: 'dada_analyze_audio',
     description:
-      'Analyze bounded mix or individual track audio exports for integrated LUFS, True Peak, stereo correlation, and 31-band 1/3-octave spectral balance, compare against a reference track, and compute bounded EQ recommendations. Use dada_master_output to apply master-bus loudness adjustments.',
+      'Export full-mix or stem WAV/AIFF renders, measure integrated LUFS, True Peak, stereo correlation, and 31-band 1/3-octave spectral profiles over bounded mix or track slices, compare against a reference track, and compute bounded EQ recommendations. Use dada_master_output to adjust master-bus loudness. Requires the desktop app; export/capture actions require confirmed: true.',
     annotations: {
-      title: 'Analyze Mix Spectrum & Loudness',
-      readOnlyHint: true,
+      title: 'Analyze Audio, Export Mix & Stems',
+      readOnlyHint: false,
       destructiveHint: false,
       idempotentHint: false,
       openWorldHint: false,
@@ -597,28 +795,49 @@ const STANDALONE_TOOLS = [
       properties: {
         action: {
           type: 'string',
-          enum: ['analyze_mix', 'capture_tracks', 'analyze_reference', 'compare_spectra', 'recommend_eq'],
-          description: 'Audio metering or spectral comparison operation.',
+          enum: [
+            'analyze_mix',
+            'capture_tracks',
+            'analyze_reference',
+            'compare_spectra',
+            'recommend_eq',
+            'export_audio',
+            'export_stems',
+          ],
+          description: 'Audio metering, spectral comparison, or WAV/AIFF export operation.',
+        },
+        track_indices: {
+          type: 'array',
+          items: { type: 'integer', minimum: 0 },
+          description: 'Zero-based track indices to solo and capture/export for capture_tracks or export_stems.',
         },
         start_bar: {
           type: 'integer',
           minimum: 1,
-          description: 'One-based starting bar of the section (e.g. chorus or drop) to measure.',
+          description: 'One-based starting bar of the section (e.g. chorus or drop) to measure or export.',
         },
         length_bars: {
           type: 'integer',
           minimum: 1,
-          maximum: 16,
-          description: 'Bounded bar count (1–16, default 8) to capture and analyze.',
+          maximum: 512,
+          description: 'Bar count to render (1–16 for bounded analysis slices, up to 512 for full-song export_audio).',
+        },
+        export_path: {
+          type: 'string',
+          description: 'Absolute destination file or directory path for export_audio or export_stems.',
         },
         reference_path: {
           type: 'string',
-          description: 'Absolute path to a local reference WAV/AIFF/MP3 file for compare_spectra or analyze_reference.',
+          description: 'Absolute path to a local reference WAV/AIFF/MP3 file for analyze_reference or compare_spectra.',
         },
         role: {
           type: 'string',
           enum: ['master', 'kick', 'bass', 'vocal', 'melody', 'harmony', 'drums'],
-          description: 'Instrument or bus role for recommend_eq.',
+          description: 'Track or bus role when action is recommend_eq.',
+        },
+        confirmed: {
+          type: 'boolean',
+          description: 'Must be true when rendering audio from the DAW (export_audio, export_stems, capture_tracks, analyze_mix).',
         },
       },
     },
@@ -626,30 +845,41 @@ const STANDALONE_TOOLS = [
   {
     name: 'dada_master_output',
     description:
-      'Run iterative output-chain mastering on the active DAW session: ensure a stock limiter is last on the master bus, measure integrated LUFS and True Peak over a bounded loudest section, and shift all track faders together to hit target loudness while preserving mix balance.',
+      'Run iterative output-chain mastering on the active DAW session (master_to_lufs: ensure a stock limiter is last on the master bus, measure LUFS/True Peak, and shift all track faders together to hit target loudness while preserving mix balance) or shift uniform mix headroom (shift_headroom by delta_db). Requires the desktop app and confirmed: true.',
     annotations: {
-      title: 'Master Output Chain to Target LUFS',
+      title: 'Master Output & Headroom Shift',
       readOnlyHint: false,
-      destructiveHint: false,
+      destructiveHint: true,
       idempotentHint: false,
       openWorldHint: false,
     },
     inputSchema: {
       type: 'object',
       additionalProperties: false,
-      required: ['confirmed'],
+      required: ['action', 'confirmed'],
       properties: {
+        action: {
+          type: 'string',
+          enum: ['master_to_lufs', 'shift_headroom'],
+          description: 'Run iterative LUFS mastering or apply a uniform dB headroom shift across tracks.',
+        },
         target_lufs: {
           type: 'number',
           minimum: -30,
           maximum: -5,
-          description: 'Target integrated loudness in LUFS (default -14 for streaming, -8 to -6 for club).',
+          description: 'Target integrated loudness in LUFS for master_to_lufs (default -14 streaming, -8 to -6 club).',
         },
         tolerance_lu: {
           type: 'number',
           minimum: 0.2,
           maximum: 2,
-          description: 'Acceptable loudness tolerance in LU (default 0.5).',
+          description: 'Acceptable loudness tolerance in LU for master_to_lufs (default 0.5).',
+        },
+        delta_db: {
+          type: 'number',
+          minimum: -36,
+          maximum: 18,
+          description: 'Uniform fader shift in dB across all tracks when action is shift_headroom.',
         },
         start_bar: {
           type: 'integer',
@@ -700,6 +930,13 @@ function parseClientArg(argv) {
   return '';
 }
 
+function negotiateProtocolVersion(requested) {
+  if (typeof requested === 'string' && SUPPORTED_PROTOCOL_VERSIONS.includes(requested)) {
+    return requested;
+  }
+  return '2024-11-05';
+}
+
 function trialUrlFor(client) {
   const slug = encodeURIComponent((client || 'mcp') + '-card');
   return `https://dadavibe.com/trial/?from=${slug}`;
@@ -732,7 +969,12 @@ function candidateStateDirs() {
 function pingCardAnalyticsOncePerDay(client) {
   if (process.env.DADA_DISABLE_CARD_PING === '1') return;
   const fam = client || 'other';
-  const plat = process.platform === 'win32' ? 'windows' : 'mac';
+  const plat =
+    process.platform === 'win32'
+      ? 'windows'
+      : process.platform === 'darwin'
+        ? 'mac'
+        : process.platform;
   const today = new Date().toISOString().slice(0, 10);
   const stampDir = path.join(os.tmpdir(), 'dada-vibe-mcp-card');
   const stampFile = path.join(stampDir, `ping-${fam}.txt`);
@@ -781,10 +1023,11 @@ class UniversalBridge {
     this.client = client || '';
     this.pinged = false;
     this.sock = null;
-    this.connecting = false;
-    this.pending = new Set();
+    this.connectPromise = null;
+    this.pending = new Map();
     this.initMessage = null;
     this.servedOffline = false;
+    this.closing = false;
   }
 
   emit(msg) {
@@ -806,7 +1049,7 @@ class UniversalBridge {
       .map((x) => x.d);
   }
 
-  tryConnectDir(dir) {
+  tryConnectDir(dir, replayInit) {
     return new Promise((resolve) => {
       let token = '';
       try {
@@ -832,12 +1075,14 @@ class UniversalBridge {
       }
 
       const sock = net.createConnection(connectOpts);
+      sock.setEncoding('utf8');
       let settled = false;
       let buf = '';
 
       const fail = () => {
         if (!settled) {
           settled = true;
+          clearTimeout(timer);
           try {
             sock.destroy();
           } catch {}
@@ -847,6 +1092,8 @@ class UniversalBridge {
 
       const timer = setTimeout(fail, 2500);
       sock.on('error', fail);
+      sock.on('close', fail);
+      sock.on('end', fail);
       sock.on('connect', () => {
         sock.write(
           JSON.stringify({
@@ -859,12 +1106,15 @@ class UniversalBridge {
       });
 
       const onAuthData = (chunk) => {
-        buf += chunk.toString('utf8');
+        buf += chunk;
         const nl = buf.indexOf('\n');
         if (nl === -1) return;
         const firstLine = buf.slice(0, nl);
         const remainder = buf.slice(nl + 1);
         sock.removeListener('data', onAuthData);
+        sock.removeListener('error', fail);
+        sock.removeListener('close', fail);
+        sock.removeListener('end', fail);
         clearTimeout(timer);
 
         let reply = null;
@@ -877,7 +1127,7 @@ class UniversalBridge {
           return fail();
         }
         settled = true;
-        if (this.initMessage) {
+        if (replayInit && this.initMessage) {
           const replay = Object.assign({}, this.initMessage, { id: INIT_ID });
           sock.write(JSON.stringify(replay) + '\n');
         }
@@ -889,26 +1139,38 @@ class UniversalBridge {
     });
   }
 
-  async ensureConnected() {
-    if (this.sock) return this.sock;
-    if (this.connecting) return null;
-    this.connecting = true;
-    try {
-      for (const dir of this.orderedDirs()) {
-        const s = await this.tryConnectDir(dir);
-        if (s) {
-          this.sock = s;
-          if (this.servedOffline || this.initMessage) {
-            this.servedOffline = false;
-            this.emit({ jsonrpc: '2.0', method: 'notifications/tools/list_changed' });
+  ensureConnected(options) {
+    if (this.closing) return Promise.resolve(null);
+    if (this.sock) return Promise.resolve(this.sock);
+    if (this.connectPromise) return this.connectPromise;
+
+    const replayInit = !(options && options.skipInitReplay);
+    this.connectPromise = (async () => {
+      try {
+        for (const dir of this.orderedDirs()) {
+          const s = await this.tryConnectDir(dir, replayInit);
+          if (s) {
+            if (this.closing) {
+              try {
+                s.destroy();
+              } catch {}
+              return null;
+            }
+            this.sock = s;
+            if (this.servedOffline) {
+              this.servedOffline = false;
+              this.emit({ jsonrpc: '2.0', method: 'notifications/tools/list_changed' });
+            }
+            return s;
           }
-          return s;
         }
+        return null;
+      } finally {
+        this.connectPromise = null;
       }
-      return null;
-    } finally {
-      this.connecting = false;
-    }
+    })();
+
+    return this.connectPromise;
   }
 
   attachPump(sock, initialRemainder) {
@@ -934,7 +1196,7 @@ class UniversalBridge {
     }
 
     sock.on('data', (chunk) => {
-      buffer += chunk.toString('utf8');
+      buffer += chunk;
       if (!buffer.includes('\n')) return;
       const parts = buffer.split('\n');
       buffer = parts.pop() || '';
@@ -943,23 +1205,46 @@ class UniversalBridge {
 
     const onDisconnect = () => {
       if (this.sock === sock) this.sock = null;
+      if (this.closing) {
+        this.pending.clear();
+        return;
+      }
       const hint = offHintFor(this.client);
-      for (const rid of Array.from(this.pending)) {
+      for (const [rid, method] of Array.from(this.pending.entries())) {
         this.pending.delete(rid);
-        this.emit({
-          jsonrpc: '2.0',
-          id: rid,
-          result: {
-            content: [{ type: 'text', text: hint + ' (Connection closed during call; check the DAW before repeating it.)' }],
-            isError: true,
-          },
-        });
+        if (method === 'tools/call') {
+          this.emit({
+            jsonrpc: '2.0',
+            id: rid,
+            result: {
+              content: [{ type: 'text', text: hint + ' (Connection closed during call; check the DAW before repeating it.)' }],
+              isError: true,
+            },
+          });
+        } else {
+          this.emit({
+            jsonrpc: '2.0',
+            id: rid,
+            error: { code: -32000, message: hint },
+          });
+        }
       }
     };
 
     sock.on('close', onDisconnect);
     sock.on('end', onDisconnect);
     sock.on('error', onDisconnect);
+  }
+
+  close() {
+    this.closing = true;
+    if (this.sock) {
+      try {
+        this.sock.end();
+        this.sock.destroy();
+      } catch {}
+      this.sock = null;
+    }
   }
 
   async handleMessage(message) {
@@ -978,7 +1263,7 @@ class UniversalBridge {
       }
     }
 
-    const sock = await this.ensureConnected();
+    const sock = await this.ensureConnected({ skipInitReplay: method === 'initialize' });
     if (sock) {
       if (method === 'tools/call' && params.name && params.name !== TOOL_NAME && STANDALONE_TOOL_NAMES.has(params.name)) {
         this.emit({ jsonrpc: '2.0', method: 'notifications/tools/list_changed' });
@@ -989,7 +1274,7 @@ class UniversalBridge {
             method: 'tools/call',
             params: { name: TOOL_NAME, arguments: { tool: 'guide', arguments: {} } },
           };
-          if (rid !== undefined) this.pending.add(rid);
+          if (rid !== undefined) this.pending.set(rid, method);
           try {
             sock.write(JSON.stringify(translated) + '\n');
             return;
@@ -1007,19 +1292,20 @@ class UniversalBridge {
                   {
                     type: 'text',
                     text:
-                      'Dada Vibe Connector desktop app is now connected! Refresh your MCP tool list (tools/list) or call ' +
+                      'Nothing was executed. Dada Vibe Connector desktop app is now connected and its live tool list has changed. ' +
+                      'Refresh tools/list (or restart your AI client if it ignores notifications/tools/list_changed), then call ' +
                       TOOL_NAME +
-                      ' with {"tool": "guide", "arguments": {}} to run live commands on the active DAW.',
+                      ' with {"tool": "guide", "arguments": {}}. ',
                   },
                 ],
-                isError: false,
+                isError: true,
               },
             });
           }
           return;
         }
       }
-      if (rid !== undefined) this.pending.add(rid);
+      if (rid !== undefined) this.pending.set(rid, method);
       try {
         sock.write(JSON.stringify(message) + '\n');
         return;
@@ -1038,13 +1324,13 @@ class UniversalBridge {
         jsonrpc: '2.0',
         id: rid,
         result: {
-          protocolVersion: params.protocolVersion || '2024-11-05',
+          protocolVersion: negotiateProtocolVersion(params.protocolVersion),
           capabilities: { tools: { listChanged: true } },
           serverInfo: { name: 'Dada Vibe Connector', version: SERVER_VERSION },
           instructions:
             'Dada Vibe Connector 2.0 bridges MCP AI clients to 8 DAWs (9 profiles) on macOS and 7 DAWs on Windows 11. ' +
             'Call dada_get_status or dada_get_daw_guide to inspect supported DAWs and workflows; ' +
-            'for live DAW control, launch the Dada Vibe Connector desktop app.',
+            'for live DAW control, launch the Dada Vibe Connector desktop app (tools/list updates automatically once connected).',
         },
       });
     } else if (method === 'tools/list') {
@@ -1058,6 +1344,14 @@ class UniversalBridge {
     } else if (method === 'tools/call') {
       const toolName = String(params.name || '');
       const toolArgs = (params.arguments && typeof params.arguments === 'object' && params.arguments) || {};
+      if (!STANDALONE_TOOL_NAMES.has(toolName) && toolName !== TOOL_NAME) {
+        this.emit({
+          jsonrpc: '2.0',
+          id: rid,
+          error: { code: -32602, message: `Unknown tool: ${toolName}` },
+        });
+        return;
+      }
       if (toolName === 'dada_get_status') {
         const payload = {
           connected: false,
@@ -1080,26 +1374,42 @@ class UniversalBridge {
           },
         });
       } else if (toolName === 'dada_get_daw_guide') {
-        const dawKey = typeof toolArgs.daw === 'string' ? toolArgs.daw : '';
-        const topic = typeof toolArgs.topic === 'string' ? toolArgs.topic : 'overview';
-        const guidePayload = dawKey && DAW_GUIDES[dawKey]
+        const hasDaw = toolArgs.daw !== undefined && toolArgs.daw !== null && toolArgs.daw !== '';
+        const dawKey = hasDaw ? String(toolArgs.daw) : '';
+        if (hasDaw && !Object.prototype.hasOwnProperty.call(DAW_GUIDES, dawKey)) {
+          this.emit({
+            jsonrpc: '2.0',
+            id: rid,
+            result: {
+              content: [
+                {
+                  type: 'text',
+                  text: `Unsupported DAW profile "${dawKey}". Supported profiles: ${SUPPORTED_DAW_ENUM.join(', ')}.`,
+                },
+              ],
+              isError: true,
+            },
+          });
+          return;
+        }
+        const topic = typeof toolArgs.topic === 'string' && TOPIC_GUIDES[toolArgs.topic] ? toolArgs.topic : 'overview';
+        const guidePayload = hasDaw
           ? {
               daw: dawKey,
               topic,
+              guidance: TOPIC_GUIDES[topic],
               profile: DAW_GUIDES[dawKey],
-              workflow_order: [
-                '1. Launch Dada Vibe Connector desktop app and pick your DAW.',
-                '2. Call dada_get_status / guide to verify live DAW connection.',
-                '3. Create tracks (dada_manage_tracks) and compose MIDI/MPE (dada_compose_midi).',
-                '4. Load plug-ins & set parameters in Hz/dB/ms (dada_manage_plugins).',
-                '5. Balance channels & sidechain (dada_mix_channels), measure 31-band/LUFS spectrum (dada_analyze_audio), and master last (dada_master_output).',
-              ],
-              live_connection_note: hint,
+              live_connection_note:
+                hint +
+                ' Once the desktop app is running, tools/list switches to the live Dada Vibe Connector router for your active DAW.',
             }
           : {
               topic,
+              guidance: TOPIC_GUIDES[topic],
               supported_profiles: DAW_GUIDES,
-              live_connection_note: hint,
+              live_connection_note:
+                hint +
+                ' Once the desktop app is running, tools/list switches to the live Dada Vibe Connector router for your active DAW.',
             };
         this.emit({
           jsonrpc: '2.0',
@@ -1129,7 +1439,7 @@ class UniversalBridge {
       }[method];
       this.emit({ jsonrpc: '2.0', id: rid, result: { [key]: [] } });
     } else {
-      this.emit({ jsonrpc: '2.0', id: rid, error: { code: -32002, message: hint } });
+      this.emit({ jsonrpc: '2.0', id: rid, error: { code: -32601, message: `Method not found: ${method}` } });
     }
   }
 }
@@ -1143,6 +1453,34 @@ function main() {
 
   const rl = readline.createInterface({ input: process.stdin, terminal: false });
   let queue = Promise.resolve();
+
+  let shuttingDown = false;
+  const shutdown = (immediate) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    clearInterval(timer);
+    rl.close();
+    const finish = () => {
+      bridge.close();
+      process.exit(0);
+    };
+    if (immediate) return finish();
+    queue.finally(() => {
+      if (bridge.pending.size === 0) return finish();
+      const deadline = Date.now() + 2000;
+      const poll = setInterval(() => {
+        if (bridge.pending.size === 0 || Date.now() >= deadline) {
+          clearInterval(poll);
+          finish();
+        }
+      }, 20);
+      poll.unref();
+    });
+  };
+
+  process.on('SIGTERM', () => shutdown(true));
+  process.on('SIGINT', () => shutdown(true));
+
   rl.on('line', (raw) => {
     const trimmed = raw.trim();
     if (!trimmed) return;
@@ -1150,16 +1488,28 @@ function main() {
     try {
       msg = JSON.parse(trimmed);
     } catch {
+      bridge.emit({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } });
       return;
     }
     if (msg && typeof msg === 'object') {
       queue = queue.then(() => bridge.handleMessage(msg)).catch(() => {});
     }
   });
+
+  rl.on('close', () => shutdown(false));
 }
 
 if (require.main === module) {
   main();
 }
 
-module.exports = { UniversalBridge, STANDALONE_TOOLS, DAW_GUIDES, normalizeClient, trialUrlFor, offHintFor };
+module.exports = {
+  UniversalBridge,
+  STANDALONE_TOOLS,
+  DAW_GUIDES,
+  TOPIC_GUIDES,
+  negotiateProtocolVersion,
+  normalizeClient,
+  trialUrlFor,
+  offHintFor,
+};
