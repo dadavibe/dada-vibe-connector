@@ -1,0 +1,53 @@
+{
+  "name": "dada-vibe-connector",
+  "version": "2.0.606",
+  "description": "Compose, arrange, mix, sidechain, and master music directly inside Logic Pro, Ableton Live, FL Studio, Cubase, REAPER, Pro Tools, Bitwig, and Nuendo.",
+  "author": {
+    "name": "Dada Vibe",
+    "email": "info@dadavibe.com",
+    "url": "https://dadavibe.com/"
+  },
+  "homepage": "https://dadavibe.com/",
+  "repository": "https://github.com/dadavibe/dada-vibe-connector",
+  "license": "MIT",
+  "keywords": [
+    "music",
+    "daw",
+    "midi",
+    "mpe",
+    "logic-pro",
+    "ableton",
+    "fl-studio",
+    "cubase",
+    "reaper",
+    "pro-tools",
+    "bitwig",
+    "nuendo"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "Dada Vibe Connector",
+    "shortDescription": "Control DAWs with local AI",
+    "longDescription": "Dada Vibe Connector connects ChatGPT Desktop and Codex directly to your open DAW project on macOS and Windows 11 — supporting Logic Pro 12 & 13, Ableton Live, FL Studio, Cubase, REAPER, Pro Tools, Bitwig, and Nuendo. Compose multi-track MIDI and MPE v1.0 parts, match 3-axis synthesizer and acoustic sounds, adjust plug-in parameters in Hz/dB/ms, balance peak sections before mastering, and master to target LUFS. Requires the local Dada Vibe Connector 2.0 desktop app (7-day free trial at https://dadavibe.com/trial/?from=chatgpt-card).",
+    "developerName": "Leoš Pajer",
+    "category": "Creativity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://dadavibe.com/",
+    "supportURL": "https://dadavibe.com/getting-started/",
+    "privacyPolicyURL": "https://dadavibe.com/privacy/",
+    "termsOfServiceURL": "https://dadavibe.com/terms/",
+    "defaultPrompt": [
+      "Read the current tempo, time signature, and tracks of my open DAW project.",
+      "Compose a 16-bar dark 70s analog synth progression in Dm and load instruments.",
+      "Bypass master effects, balance the fullest 8-bar section, and master to -12.5 LUFS."
+    ],
+    "brandColor": "#26A0AC",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png"
+  }
+}

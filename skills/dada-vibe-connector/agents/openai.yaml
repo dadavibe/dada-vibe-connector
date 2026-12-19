@@ -1,0 +1,7 @@
+interface:
+  display_name: "Dada Vibe Connector"
+  short_description: "Control DAWs with local AI"
+  default_prompt: "Read the current tempo, time signature, and tracks of my open DAW project."
+  brand_color: "#26A0AC"
+policy:
+  allow_implicit_invocation: true

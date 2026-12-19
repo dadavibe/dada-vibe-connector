@@ -1,0 +1,20 @@
+{
+  "name": "dada-vibe",
+  "interface": {
+    "displayName": "Dada Vibe"
+  },
+  "plugins": [
+    {
+      "name": "dada-vibe-connector",
+      "source": {
+        "source": "local",
+        "path": "."
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}
