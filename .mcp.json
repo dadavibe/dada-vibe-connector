@@ -1,8 +1,12 @@
 {
   "mcpServers": {
     "dada-vibe-connector": {
-      "command": "${CLAUDE_PLUGIN_ROOT}/bin/dada-vibe-connector",
-      "args": []
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/bin/dada-vibe-mcp.js",
+        "--client",
+        "claude"
+      ]
     }
   }
 }
