@@ -1,6 +1,6 @@
 {
   "name": "dada-vibe",
-  "description": "Local MCP server for 9 DAWs (Logic Pro, Ableton Live, Bitwig, Cubase, Nuendo, FL Studio, REAPER, Pro Tools) through Dada Vibe Connector 2.0",
+  "description": "Local MCP server for 8 DAWs / 9 profiles (Logic Pro 12 & 13, Ableton Live, Bitwig, Cubase, Nuendo, FL Studio, REAPER, Pro Tools) through Dada Vibe Connector 2.0",
   "owner": {
     "name": "Dada Vibe",
     "email": "info@dadavibe.com"

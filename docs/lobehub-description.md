@@ -1,4 +1,4 @@
-# Dada Vibe Connector 2.0 — Local MCP Server for 9 DAWs (macOS & Windows)
+# Dada Vibe Connector 2.0 — Local MCP Server for 8 DAWs (macOS & Windows)
 
 ## Short description
 
@@ -6,7 +6,7 @@ Native local MCP connector for Logic Pro 12 & 13, Ableton Live, Bitwig Studio, C
 
 ## Full description
 
-**One local AI connector for 9 DAWs on macOS (Apple Silicon & Intel) and Windows 11 (x64).**
+**One local AI connector for 8 DAWs on macOS (Apple Silicon & Intel) and Windows 11 (x64).**
 
 **Dada Vibe Connector 2.0** connects **Claude Desktop**, **ChatGPT / Codex**, **Google Antigravity** and **VS Code (Codex, Claude Code)** directly to your open DAW session:
 

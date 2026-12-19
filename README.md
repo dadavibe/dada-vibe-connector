@@ -1,6 +1,6 @@
-# Dada Vibe Connector 2.0 – Local MCP Server for 9 DAWs (macOS & Windows)
+# Dada Vibe Connector 2.0 – Local MCP Server for 8 DAWs (macOS & Windows)
 
-[![M8ven Score](https://m8ven.ai/badge/mcp/dadavibe-dada-vibe-connector-ael2q8?v=8dbb26b71305590096ccabe7229d7af5&variant=verified)](https://m8ven.ai/mcp/dadavibe-dada-vibe-connector-ael2q8?s=readme)
+[![M8ven Score](https://m8ven.ai/badge/mcp/dadavibe-dada-vibe-connector-ael2q8?v=8dbb26b71305590096ccabe7229d7af5&variant=verified)](https://m8ven.ai/mcp/dadavibe-dada-vibe-connector-ael2q8?s=readme) [![Glama MCP Server](https://glama.ai/mcp/servers/dadavibe/dada-vibe-connector/badges/score.svg)](https://glama.ai/mcp/servers/dadavibe/dada-vibe-connector)
 
 **Dada Vibe Connector 2.0** is a native local **MCP server** (Model Context Protocol) connecting AI assistants — **Claude Desktop**, **ChatGPT / Codex**, **Google Antigravity** and **VS Code (Codex, Claude Code)** — directly to your own DAW project on **macOS** (Apple Silicon & Intel) and **Windows 11 (x64)**:
 
@@ -86,7 +86,7 @@ Client setup notes: [Claude Desktop](docs/claude-desktop.md) · [ChatGPT / Codex
 
 ## 1-Click AI Client Installation
 
-- **Claude Desktop (`.mcpb` 1-Click Extension, macOS & Windows 11):** Download [`DadaVibeConnector.mcpb`](https://updates.dadavibe.com/connector/DadaVibeConnector.mcpb) and open it in **Claude Desktop → Settings → Extensions**.
+- **Claude Desktop (`.mcpb` 1-Click Extension, macOS & Windows 11):** Download [`DadaVibeConnector.mcpb`](https://github.com/dadavibe/dada-vibe-connector/releases/download/v2.0.606/DadaVibeConnector.mcpb) (or [`updates.dadavibe.com/connector/DadaVibeConnector.mcpb`](https://updates.dadavibe.com/connector/DadaVibeConnector.mcpb)) and open it in **Claude Desktop → Settings → Extensions**.
 - **Google Antigravity:**
   ```bash
   agy plugin install https://github.com/dadavibe/dada-vibe-connector
@@ -97,6 +97,11 @@ Client setup notes: [Claude Desktop](docs/claude-desktop.md) · [ChatGPT / Codex
   /plugin install dada-vibe-connector@dada-vibe
   ```
 - **Inside Dada Vibe Connector 2.0:** Open the app, choose your DAW, and click **Add to Claude / ChatGPT & Codex / Antigravity / Cherry Studio** — it configures your local MCP client automatically in one click.
+
+## MCP Directories & Inspection
+
+- **Official MCP Registry:** `io.github.dadavibe/dada-vibe-connector`
+- **Glama MCP Directory:** Browse the server listing, exposed tools and quality score on [Glama MCP Directory (`dadavibe/dada-vibe-connector`)](https://glama.ai/mcp/servers/dadavibe/dada-vibe-connector), or inspect MCP schemas with [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Privacy Policy
 
