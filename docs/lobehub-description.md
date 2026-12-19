@@ -48,4 +48,4 @@ Balance faders and panning, set up sidechain compression, measure integrated **L
 - Licence terms: https://dadavibe.com/licence/
 - Support: info@dadavibe.com
 
-Dada Vibe Connector 2.0 is proprietary commercial software developed independently by Dada Vibe. This public repository contains documentation and MCP client manifest files only. Independent project; not affiliated with Apple, Ableton, Bitwig, Steinberg, Image-Line, Cockos, Avid or AI providers.
+Dada Vibe Connector 2.0 is proprietary commercial software developed independently by Dada Vibe. This public repository contains the MIT-licensed open-source stdio MCP server (`bin/dada-vibe-mcp.js`), documentation and MCP client manifest files; the companion Dada Vibe Connector 2.0 native DAW desktop app is commercial software developed independently by Dada Vibe. Independent project; not affiliated with Apple, Ableton, Bitwig, Steinberg, Image-Line, Cockos, Avid or AI providers.

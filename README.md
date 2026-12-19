@@ -22,7 +22,7 @@ Write and edit MIDI & **MPE v1.0** (MIDI Polyphonic Expression), load instrument
 
 **Try it free for 7 days. No card.** → https://dadavibe.com/trial/
 
-> This repository contains public documentation, client setup notes and the MCP plugin manifest. It does **not** contain the application or its proprietary source code. **Dada Vibe Connector 2.0** is commercial proprietary software developed independently by Dada Vibe.
+> **Open-source MCP server + native DAW desktop bridge:** This repository contains the complete **MIT-licensed open-source stdio MCP server implementation** ([`bin/dada-vibe-mcp.js`](bin/dada-vibe-mcp.js) — zero external dependencies, runnable directly via Node.js, `npx`, or [`Dockerfile`](Dockerfile)), client plugin manifests, and documentation. At runtime, the open-source MCP server connects over local IPC (`mcp.sock` / local TCP) to the companion **Dada Vibe Connector 2.0** native DAW desktop application on macOS and Windows 11 (free 7-day trial, commercial licence).
 
 ## What you can do in your DAW
 
@@ -122,7 +122,7 @@ Full notice: https://dadavibe.com/privacy/ · Controller: Leoš Pajer (Dada Vibe
 ## Support & Licence
 
 - Issues and questions: [open an issue](https://github.com/dadavibe/dada-vibe-connector/issues) or e-mail info@dadavibe.com
-- Files in this public repository (documentation and plugin manifest) are MIT licensed, see [LICENSE](LICENSE).
-- The **Dada Vibe Connector** application is proprietary software: https://dadavibe.com/licence/
+- The stdio MCP server implementation ([`bin/dada-vibe-mcp.js`](bin/dada-vibe-mcp.js)), `Dockerfile`, documentation, and plugin manifests in this repository are open source under the MIT License — see [LICENSE](LICENSE).
+- The companion **Dada Vibe Connector 2.0** native DAW desktop application is proprietary software: https://dadavibe.com/licence/
 
 Dada Vibe is independent and not affiliated with Apple, Ableton, Bitwig, Steinberg, Image-Line, Cockos, Avid, Anthropic, OpenAI, Google or Microsoft. All product and company names are trademarks of their respective holders.
