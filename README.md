@@ -100,7 +100,7 @@ Client setup notes: [Claude Desktop](docs/claude-desktop.md) · [ChatGPT / Codex
 
 ## MCP Directories & Inspection
 
-- **Official MCP Registry:** `io.github.dadavibe/dada-vibe-connector`
+- **Official MCP Registry:** `com.dadavibe/dada-vibe-connector`
 - **Glama MCP Directory:** Browse the server listing, exposed tools and quality score on [Glama MCP Directory (`dadavibe/dada-vibe-connector`)](https://glama.ai/mcp/servers/dadavibe/dada-vibe-connector), or inspect MCP schemas with [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Privacy Policy

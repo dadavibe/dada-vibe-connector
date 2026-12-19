@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.dadavibe/dada-vibe-connector",
+  "name": "com.dadavibe/dada-vibe-connector",
   "title": "Dada Vibe Connector",
   "description": "Local MCP server for Logic Pro, Ableton, FL Studio, Cubase, REAPER, Pro Tools, Bitwig & Nuendo.",
   "version": "2.0.606",
