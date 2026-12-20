@@ -15,7 +15,7 @@ const readline = require('node:readline');
 
 const TOOL_NAME = 'dada_vibe_connector';
 const INIT_ID = 'dada-chameleon-init';
-const SERVER_VERSION = '2.0.608';
+const SERVER_VERSION = '2.0.612';
 const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
 
 const SUPPORTED_DAW_ENUM = [

@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "dada-vibe-connector",
   "displayName": "Dada Vibe Connector",
-  "version": "2.0.606",
+  "version": "2.0.612",
   "description": "Compose, mix, and master real songs directly inside Logic Pro, Ableton Live, FL Studio, Cubase, REAPER, Pro Tools, Bitwig, and Nuendo.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

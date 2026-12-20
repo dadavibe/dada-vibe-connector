@@ -3,13 +3,15 @@
   "name": "com.dadavibe/dada-vibe-connector",
   "title": "Dada Vibe Connector",
   "description": "Local MCP server for Logic Pro, Ableton, FL Studio, Cubase, REAPER, Pro Tools, Bitwig & Nuendo.",
-  "version": "2.0.606",
+  "version": "2.0.612",
   "websiteUrl": "https://dadavibe.com/",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/dadavibe/dada-vibe-connector/main/assets/logo.png",
       "mimeType": "image/png",
-      "sizes": ["512x512"]
+      "sizes": [
+        "512x512"
+      ]
     }
   ],
   "repository": {
@@ -19,9 +21,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/dadavibe/dada-vibe-connector/releases/download/v2.0.606/DadaVibeConnector.mcpb",
-      "fileSha256": "a0465228ffa877eaf8624b1a3746b30741be02a2ff2428d3f0f911ebdb99f001",
-      "version": "2.0.606",
+      "identifier": "https://github.com/dadavibe/dada-vibe-connector/releases/download/v2.0.612/DadaVibeConnector.mcpb",
+      "fileSha256": "43ccba1b8a11f71941bfdf1f2d1c93a5d1dbaef3cb56984e7a1f3403cd49eaa9",
+      "version": "2.0.612",
       "transport": {
         "type": "stdio"
       }
