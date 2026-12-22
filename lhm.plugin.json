@@ -51,5 +51,150 @@
     }
   ],
   "category": "productivity",
-  "prompts": []
+  "prompts": [
+    {
+      "name": "compose_part",
+      "title": "Compose a part",
+      "description": "Write a new melody, bass line, chord progression or drum pattern in your chosen genre.",
+      "arguments": [
+        {
+          "name": "part",
+          "description": "What to write, such as a bass line, chords or a drum pattern.",
+          "required": true
+        },
+        {
+          "name": "genre",
+          "description": "Genre or style, such as deep house, hip-hop or orchestral.",
+          "required": true
+        },
+        {
+          "name": "length",
+          "description": "Length in bars, such as 16 bars.",
+          "required": false
+        },
+        {
+          "name": "track",
+          "description": "Existing track to write to. Leave empty for a new track.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "build_arrangement",
+      "title": "Build an arrangement",
+      "description": "Turn an idea or loop into a longer arrangement with named sections.",
+      "arguments": [
+        {
+          "name": "structure",
+          "description": "Sections or total length, such as intro, verse, chorus, outro or 64 bars.",
+          "required": true
+        },
+        {
+          "name": "goal",
+          "description": "Energy, mood or reference for the arrangement.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "mix_tracks",
+      "title": "Mix my tracks",
+      "description": "Balance levels, panning, effects and sends toward a musical goal.",
+      "arguments": [
+        {
+          "name": "goal",
+          "description": "Balance, style or problem to solve, such as a clearer vocal.",
+          "required": true
+        },
+        {
+          "name": "tracks",
+          "description": "Tracks to mix. Leave empty for the whole project.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "shape_sound",
+      "title": "Shape a sound with plug-ins",
+      "description": "Load or adjust an instrument or effect on a track, with parameters in real units.",
+      "arguments": [
+        {
+          "name": "track",
+          "description": "Name of the track.",
+          "required": true
+        },
+        {
+          "name": "sound",
+          "description": "The sound you want, such as warmer, tighter or brighter.",
+          "required": true
+        },
+        {
+          "name": "plugin",
+          "description": "Plug-in to use. Leave empty to let the assistant choose one you have.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "write_automation",
+      "title": "Write automation",
+      "description": "Automate a track or plug-in parameter over a chosen range of bars.",
+      "arguments": [
+        {
+          "name": "track",
+          "description": "Name of the track.",
+          "required": true
+        },
+        {
+          "name": "parameter",
+          "description": "What to automate, such as volume, pan or filter cutoff.",
+          "required": true
+        },
+        {
+          "name": "range",
+          "description": "Range, such as bars 9 to 17.",
+          "required": true
+        },
+        {
+          "name": "movement",
+          "description": "The change you want, such as a slow rise from 200 Hz to 8 kHz.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "prepare_mastering",
+      "title": "Prepare for mastering",
+      "description": "Measure the mix and prepare the output for its intended use.",
+      "arguments": [
+        {
+          "name": "goal",
+          "description": "Intended use or loudness, such as streaming at -14 LUFS.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "project_overview",
+      "title": "Summarize my project",
+      "description": "Read the open project and summarize it without changing anything.",
+      "arguments": []
+    }
+  ],
+  "resources": [
+    {
+      "uri": "dadavibe://supported-daws",
+      "name": "supported_daws",
+      "title": "Supported DAWs",
+      "description": "DAWs supported by Dada Vibe Connector 2.0 and the systems they run on.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "dadavibe://getting-started",
+      "name": "getting_started",
+      "title": "Getting started",
+      "description": "How to connect an AI assistant to your DAW with Dada Vibe Connector 2.0.",
+      "mimeType": "text/markdown"
+    }
+  ]
 }

@@ -1018,6 +1018,176 @@ function pingCardAnalyticsOncePerDay(client) {
   }
 }
 
+const arg = (name, description, required) => ({ name, description, required: Boolean(required) });
+
+// Ready-made starting requests. Getting one only returns text; it never touches the DAW.
+const PROMPTS = [
+  {
+    name: 'compose_part',
+    title: 'Compose a part',
+    description: 'Write a new melody, bass line, chord progression or drum pattern in your chosen genre.',
+    arguments: [
+      arg('part', 'What to write, such as a bass line, chords or a drum pattern.', true),
+      arg('genre', 'Genre or style, such as deep house, hip-hop or orchestral.', true),
+      arg('length', 'Length in bars, such as 16 bars.', false),
+      arg('track', 'Existing track to write to. Leave empty for a new track.', false),
+    ],
+    render: (a) =>
+      `Compose this part in my open project: ${a.part}. Genre or style: ${a.genre}. ` +
+      (a.length ? `Length: ${a.length}. ` : 'Choose a length that fits the project. ') +
+      (a.track ? `Write it to the track "${a.track}". ` : 'Put it on a new track with a fitting instrument. ') +
+      'Follow the tempo, key and existing parts of the project, and keep everything already in the project. Ask me before replacing or deleting any existing notes or clips.',
+  },
+  {
+    name: 'build_arrangement',
+    title: 'Build an arrangement',
+    description: 'Turn an idea or loop into a longer arrangement with named sections.',
+    arguments: [
+      arg('structure', 'Sections or total length, such as intro, verse, chorus, outro or 64 bars.', true),
+      arg('goal', 'Energy, mood or reference for the arrangement.', false),
+    ],
+    render: (a) =>
+      `Build an arrangement from the material in my open project. Structure: ${a.structure}. ` +
+      (a.goal ? `Goal: ${a.goal}. ` : '') +
+      'Keep my original material and extend it with copies. Ask me before moving, overwriting or deleting anything that is already there. ' +
+      'Add named section markers and tell me briefly what plays in each section.',
+  },
+  {
+    name: 'mix_tracks',
+    title: 'Mix my tracks',
+    description: 'Balance levels, panning, effects and sends toward a musical goal.',
+    arguments: [
+      arg('goal', 'Balance, style or problem to solve, such as a clearer vocal.', true),
+      arg('tracks', 'Tracks to mix. Leave empty for the whole project.', false),
+    ],
+    render: (a) =>
+      `Mix ${a.tracks ? `these tracks: ${a.tracks}` : 'the tracks in my open project'}. Goal: ${a.goal}. ` +
+      'Read the current levels and effects first, keep the processing I already have, and summarize what you changed.',
+  },
+  {
+    name: 'shape_sound',
+    title: 'Shape a sound with plug-ins',
+    description: 'Load or adjust an instrument or effect on a track, with parameters in real units.',
+    arguments: [
+      arg('track', 'Name of the track.', true),
+      arg('sound', 'The sound you want, such as warmer, tighter or brighter.', true),
+      arg('plugin', 'Plug-in to use. Leave empty to let the assistant choose one you have.', false),
+    ],
+    render: (a) =>
+      `Shape the sound of the track "${a.track}" so that it is: ${a.sound}. ` +
+      (a.plugin ? `Use the plug-in ${a.plugin}. ` : 'Choose a suitable plug-in that is installed. ') +
+      'Keep the existing plug-ins on the track, and report the values you set in real units.',
+  },
+  {
+    name: 'write_automation',
+    title: 'Write automation',
+    description: 'Automate a track or plug-in parameter over a chosen range of bars.',
+    arguments: [
+      arg('track', 'Name of the track.', true),
+      arg('parameter', 'What to automate, such as volume, pan or filter cutoff.', true),
+      arg('range', 'Range, such as bars 9 to 17.', true),
+      arg('movement', 'The change you want, such as a slow rise from 200 Hz to 8 kHz.', true),
+    ],
+    render: (a) =>
+      `Automate ${a.parameter} on the track "${a.track}" over ${a.range}. Movement: ${a.movement}. ` +
+      'Leave automation outside this range unchanged.',
+  },
+  {
+    name: 'prepare_mastering',
+    title: 'Prepare for mastering',
+    description: 'Measure the mix and prepare the output for its intended use.',
+    arguments: [arg('goal', 'Intended use or loudness, such as streaming at -14 LUFS.', true)],
+    render: (a) =>
+      `Prepare my current mix for mastering. Goal: ${a.goal}. ` +
+      'Measure integrated LUFS and true peak first, tell me about any mix problem worth fixing, then process the output and measure it again.',
+  },
+  {
+    name: 'project_overview',
+    title: 'Summarize my project',
+    description: 'Read the open project and summarize it without changing anything.',
+    arguments: [],
+    render: () =>
+      'Read my open project and summarize its tempo, time signature, tracks and structure. Do not change anything and do not start playback.',
+  },
+];
+
+const PROMPT_BY_NAME = new Map(PROMPTS.map((p) => [p.name, p]));
+
+const RESOURCES = [
+  {
+    uri: 'dadavibe://supported-daws',
+    name: 'supported_daws',
+    title: 'Supported DAWs',
+    description: 'DAWs supported by Dada Vibe Connector 2.0 and the systems they run on.',
+    mimeType: 'text/markdown',
+    read: () =>
+      '# Supported DAWs\n\n' +
+      Object.values(DAW_GUIDES)
+        .map((d) => `- **${d.name}** (${d.platforms.join(', ')})`)
+        .join('\n') +
+      '\n',
+  },
+  {
+    uri: 'dadavibe://getting-started',
+    name: 'getting_started',
+    title: 'Getting started',
+    description: 'How to connect an AI assistant to your DAW with Dada Vibe Connector 2.0.',
+    mimeType: 'text/markdown',
+    read: () =>
+      '# Getting started\n\n' +
+      '1. Install the Dada Vibe Connector 2.0 desktop app on macOS 15+ or Windows 11: https://dadavibe.com/trial/ (free for 7 days, no card).\n' +
+      '2. Open the app, choose your DAW and click Connect next to your AI assistant.\n' +
+      '3. On macOS, grant the permissions the app asks for.\n' +
+      '4. Open a project in your DAW and ask your assistant to summarize it.\n\n' +
+      'Full guide: https://dadavibe.com/getting-started/\n',
+  },
+];
+
+const RESOURCE_BY_URI = new Map(RESOURCES.map((r) => [r.uri, r]));
+
+class RpcError extends Error {
+  constructor(code, message) {
+    super(message);
+    this.code = code;
+  }
+}
+
+/** Answers prompts/* and resources/* locally, with or without the desktop app. Returns null for other methods. */
+function answerLocally(method, params) {
+  if (method === 'prompts/list') {
+    return { prompts: PROMPTS.map(({ render, ...prompt }) => prompt) };
+  }
+  if (method === 'prompts/get') {
+    const prompt = PROMPT_BY_NAME.get(params.name);
+    if (!prompt) throw new RpcError(-32602, `Unknown prompt: ${String(params.name)}`);
+    const given = params.arguments === undefined ? {} : params.arguments;
+    if (!given || typeof given !== 'object' || Array.isArray(given)) {
+      throw new RpcError(-32602, 'Prompt arguments must be an object');
+    }
+    const values = {};
+    for (const { name, required } of prompt.arguments) {
+      if (given[name] !== undefined && typeof given[name] !== 'string') {
+        throw new RpcError(-32602, `Argument must be a string: ${name}`);
+      }
+      const value = (given[name] || '').trim();
+      if (!value && required) throw new RpcError(-32602, `Missing required argument: ${name}`);
+      values[name] = value;
+    }
+    const text = 'Using Dada Vibe Connector: ' + prompt.render(values);
+    return { description: prompt.description, messages: [{ role: 'user', content: { type: 'text', text } }] };
+  }
+  if (method === 'resources/list') {
+    return { resources: RESOURCES.map(({ read, ...resource }) => resource) };
+  }
+  if (method === 'resources/templates/list') return { resourceTemplates: [] };
+  if (method === 'resources/read') {
+    const resource = RESOURCE_BY_URI.get(params.uri);
+    if (!resource) throw new RpcError(-32002, `Resource not found: ${String(params.uri)}`);
+    return { contents: [{ uri: resource.uri, mimeType: resource.mimeType, text: resource.read() }] };
+  }
+  return null;
+}
+
 class UniversalBridge {
   constructor(client) {
     this.client = client || '';
@@ -1185,7 +1355,12 @@ class UniversalBridge {
       }
       if (!msg || typeof msg !== 'object') return;
       if (msg.id === INIT_ID) return;
-      if (msg.id !== undefined) this.pending.delete(msg.id);
+      if (msg.id !== undefined && msg.method === undefined) {
+        if (this.pending.get(msg.id) === 'initialize' && msg.result && typeof msg.result === 'object') {
+          msg.result.capabilities = Object.assign({}, msg.result.capabilities, { prompts: {}, resources: {} });
+        }
+        this.pending.delete(msg.id);
+      }
       this.emit(msg);
     };
 
@@ -1263,6 +1438,20 @@ class UniversalBridge {
       }
     }
 
+    if (rid !== undefined) {
+      try {
+        const result = answerLocally(method, params);
+        if (result) {
+          this.emit({ jsonrpc: '2.0', id: rid, result });
+          return;
+        }
+      } catch (err) {
+        const code = err instanceof RpcError ? err.code : -32603;
+        this.emit({ jsonrpc: '2.0', id: rid, error: { code, message: err.message } });
+        return;
+      }
+    }
+
     const sock = await this.ensureConnected({ skipInitReplay: method === 'initialize' });
     if (sock) {
       if (method === 'tools/call' && params.name && params.name !== TOOL_NAME && STANDALONE_TOOL_NAMES.has(params.name)) {
@@ -1325,7 +1514,7 @@ class UniversalBridge {
         id: rid,
         result: {
           protocolVersion: negotiateProtocolVersion(params.protocolVersion),
-          capabilities: { tools: { listChanged: true } },
+          capabilities: { tools: { listChanged: true }, prompts: {}, resources: {} },
           serverInfo: { name: 'Dada Vibe Connector', version: SERVER_VERSION },
           instructions:
             'Dada Vibe Connector 2.0 bridges MCP AI clients to 8 DAWs (9 profiles) on macOS and 7 DAWs on Windows 11. ' +
@@ -1431,13 +1620,6 @@ class UniversalBridge {
       }
     } else if (method === 'ping') {
       this.emit({ jsonrpc: '2.0', id: rid, result: {} });
-    } else if (method === 'prompts/list' || method === 'resources/list' || method === 'resources/templates/list') {
-      const key = {
-        'prompts/list': 'prompts',
-        'resources/list': 'resources',
-        'resources/templates/list': 'resourceTemplates',
-      }[method];
-      this.emit({ jsonrpc: '2.0', id: rid, result: { [key]: [] } });
     } else {
       this.emit({ jsonrpc: '2.0', id: rid, error: { code: -32601, message: `Method not found: ${method}` } });
     }
@@ -1506,6 +1688,8 @@ if (require.main === module) {
 module.exports = {
   UniversalBridge,
   STANDALONE_TOOLS,
+  PROMPTS,
+  RESOURCES,
   DAW_GUIDES,
   TOPIC_GUIDES,
   negotiateProtocolVersion,

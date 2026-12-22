@@ -1,17 +1,17 @@
-# Public MCP prompt templates
+# Ready-made requests
 
-Available in Dada Vibe Connector 1.1.3 and later. These are starting requests, not automatic macros. Your client must support MCP prompts; retrieving one performs no Logic operation. Musical actions keep the connector's normal safety and permission checks.
+The MCP server in this repository offers ready-made starting requests (MCP prompts) for all supported DAWs. If your AI client shows MCP prompts, pick one, fill in the blanks and send it. Picking a request does not change anything in your DAW by itself.
 
-| Name | Purpose | Fields |
+| Request | What it is for | You fill in |
 |---|---|---|
-| `mix_tracks` | Request a mix adjustment for specified tracks and a musical goal. | `tracks` (required), `goal` (required) |
-| `prepare_mastering` | Request suitable output processing for the current mix and its intended use. | `goal` (required) |
-| `add_effect` | Request a supported effect on a named track with an intended musical result. | `track` (required), `effect` (required), `goal` (optional) |
-| `automate_track` | Request supported automation for a named track, parameter and musical range. | `track` (required), `parameter` (required), `range` (required), `movement` (required) |
-| `compose_midi_part` | Describe a musical part to create in the current Logic Pro project. | `brief` (required), `track` (optional) |
-| `bass_compression` | Request suitable compression on a named bass track, preserving existing processing. | `track` (required), `goal` (optional) |
-| `project_overview` | Read the current project and summarize its musical structure without changes. | None |
-| `connection_check` | Read connection and permission status and explain any missing requirements. | None |
-| `plan_next_steps` | Read the current project and propose up to three next steps for the user to choose. | None |
+| **Compose a part** (`compose_part`) | Write a new melody, bass line, chord progression or drum pattern in your chosen genre. | part, genre, length (optional), track (optional) |
+| **Build an arrangement** (`build_arrangement`) | Turn an idea or loop into a longer arrangement with named sections. | structure, goal (optional) |
+| **Mix my tracks** (`mix_tracks`) | Balance levels, panning, effects and sends toward a musical goal. | goal, tracks (optional) |
+| **Shape a sound with plug-ins** (`shape_sound`) | Load or adjust an instrument or effect on a track, with parameters in real units. | track, sound, plugin (optional) |
+| **Write automation** (`write_automation`) | Automate a track or plug-in parameter over a chosen range of bars. | track, parameter, range, movement |
+| **Prepare for mastering** (`prepare_mastering`) | Measure the mix and prepare the output for its intended use. | goal |
+| **Summarize my project** (`project_overview`) | Read the open project and summarize it without changing anything. | Nothing |
 
-For example, retrieve `compose_midi_part` with a `brief` describing your style, length and intended part, and optionally a `track` name. The client turns the returned template into a request and reviews the current project before acting. Full documentation and trial: https://dadavibe.com/getting-started/ and https://dadavibe.com/trial/.
+You can always write your own request in plain language instead. These are only a quick way to start.
+
+Getting started: https://dadavibe.com/getting-started/ · Free 7-day trial: https://dadavibe.com/trial/
