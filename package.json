@@ -1,7 +1,7 @@
 {
   "name": "dada-vibe-connector",
   "version": "2.0.612",
-  "description": "Universal 1-click local MCP bridge for Dada Vibe Connector 2.0 — connects AI assistants to Logic Pro 12 & 13, Ableton Live, Bitwig Studio, Cubase, Nuendo, FL Studio, REAPER and Pro Tools on macOS and Windows 11.",
+  "description": "Universal 1-click local MCP bridge for Dada Vibe Connector 2.0 — connects AI assistants to 8 DAWs on macOS (Logic Pro 12 & 13, Ableton Live, Bitwig Studio, Cubase, Nuendo, FL Studio, REAPER, Pro Tools) and 7 DAWs on Windows 11 (all except Logic Pro).",
   "mcpName": "com.dadavibe/dada-vibe-connector",
   "license": "MIT",
   "author": "Dada Vibe <info@dadavibe.com> (https://dadavibe.com)",
@@ -39,6 +39,9 @@
     "nuendo",
     "reaper",
     "pro-tools",
-    "bitwig"
+    "bitwig",
+    "windows",
+    "windows-11",
+    "macos"
   ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "dada-vibe",
-  "description": "Local MCP server for 8 DAWs / 9 profiles (Logic Pro 12 & 13, Ableton Live, Bitwig, Cubase, Nuendo, FL Studio, REAPER, Pro Tools) through Dada Vibe Connector 2.0",
+  "description": "Local MCP server for 8 DAWs / 9 profiles on macOS and 7 DAWs on Windows 11 (Ableton Live, FL Studio, Cubase, Nuendo, REAPER, Pro Tools, Bitwig, and Logic Pro 12 & 13 on Mac) through Dada Vibe Connector 2.0",
   "owner": {
     "name": "Dada Vibe",
     "email": "info@dadavibe.com"
@@ -9,7 +9,7 @@
     {
       "name": "dada-vibe-connector",
       "source": "./",
-      "description": "Connect Claude to Logic Pro 12 & 13, Ableton Live, Bitwig Studio, Cubase, Nuendo, FL Studio, REAPER and Pro Tools through the separately installed Dada Vibe Connector 2.0 app."
+      "description": "Connect Claude on macOS and Windows 11 to Ableton Live, Bitwig Studio, Cubase, Nuendo, FL Studio, REAPER, Pro Tools, and Logic Pro 12 & 13 (Mac) through the separately installed Dada Vibe Connector 2.0 app."
     }
   ]
 }

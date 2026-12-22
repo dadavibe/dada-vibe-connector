@@ -1,22 +1,22 @@
-# Dada Vibe Connector 2.0 — Local MCP Server for 8 DAWs (macOS & Windows)
+# Dada Vibe Connector 2.0 — Local MCP Server for DAWs (8 on macOS, 7 on Windows 11)
 
 ## Short description
 
-Native local MCP connector for Logic Pro 12 & 13, Ableton Live, Bitwig Studio, Cubase, Nuendo, FL Studio, REAPER and Pro Tools on macOS & Windows 11. Compose MIDI & MPE v1.0, load instruments, control plug-ins in Hz/dB/ms, automate, mix, measure LUFS and export. 7-day free trial, no card.
+Native local MCP connector for 8 DAWs on macOS (Logic Pro 12 & 13, Ableton Live, Bitwig Studio, Cubase, Nuendo, FL Studio, REAPER, Pro Tools) and 7 DAWs on Windows 11 (all except Logic Pro). Compose MIDI & MPE v1.0, load instruments, control plug-ins in Hz/dB/ms, automate, mix, measure LUFS and export. 7-day free trial, no card.
 
 ## Full description
 
-**One local AI connector for 8 DAWs on macOS (Apple Silicon & Intel) and Windows 11 (x64).**
+**One local AI connector for 8 DAWs on macOS (Apple Silicon & Intel) and 7 DAWs on Windows 11 (x64).**
 
-**Dada Vibe Connector 2.0** connects **Claude Desktop**, **ChatGPT / Codex**, **Google Antigravity** and **VS Code (Codex, Claude Code)** directly to your open DAW session:
+**Dada Vibe Connector 2.0** connects **Claude Desktop**, **ChatGPT / Codex**, **Google Antigravity**, **Cherry Studio** and **VS Code (Codex, Claude Code)** directly to your open DAW session:
 
 - **Logic Pro 12 & Logic Pro 13** *(macOS)*
-- **Ableton Live 12** *(macOS & Windows)*
-- **Bitwig Studio** *(macOS & Windows)*
-- **Steinberg Cubase & Steinberg Nuendo** *(macOS & Windows)*
-- **FL Studio 2025 / 2026** *(macOS & Windows)*
-- **REAPER 7.86+** *(macOS & Windows)*
-- **Avid Pro Tools** *(macOS & Windows)*
+- **Ableton Live 12** *(macOS & Windows 11)*
+- **Bitwig Studio** *(macOS & Windows 11)*
+- **Steinberg Cubase & Steinberg Nuendo** *(macOS & Windows 11)*
+- **FL Studio 2025 / 2026** *(macOS & Windows 11)*
+- **REAPER 7.86+** *(macOS & Windows 11)*
+- **Avid Pro Tools** *(macOS & Windows 11)*
 
 ### What it can do
 
@@ -35,9 +35,9 @@ Describe what you want in plain language and your AI assistant works directly in
 
 ### Self-contained native app
 
-- Signed & Apple-notarized macOS `.pkg` (universal Intel + Apple Silicon) and signed Windows `.exe` installer.
+- Signed & Apple-notarized macOS `.pkg` (universal Intel + Apple Silicon) and signed Windows 11 `.exe` installer.
 - Bundled runtime — no separate Python, Node.js or compiler setup required.
-- One-click **Chameleon** MCP setup for Claude, ChatGPT / Codex, Google Antigravity and VS Code.
+- One-click **Chameleon** MCP setup for Claude, ChatGPT / Codex, Google Antigravity, Cherry Studio and VS Code.
 - 7-day free trial with no payment card required; one-time licence purchase unlocks offline Ed25519 activation.
 
 ### Links

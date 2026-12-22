@@ -1,22 +1,24 @@
-# Dada Vibe Connector 2.0 – Local MCP Server for 8 DAWs (macOS & Windows)
+# Dada Vibe Connector 2.0 – Local MCP Server for DAWs (8 on macOS, 7 on Windows 11)
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/dadavibe-dada-vibe-connector-ael2q8?v=8dbb26b71305590096ccabe7229d7af5&variant=verified)](https://m8ven.ai/mcp/dadavibe-dada-vibe-connector-ael2q8?s=readme) [![Glama MCP Server](https://glama.ai/mcp/servers/dadavibe/dada-vibe-connector/badges/score.svg)](https://glama.ai/mcp/servers/dadavibe/dada-vibe-connector)
 
-**Dada Vibe Connector 2.0** is a native local **MCP server** (Model Context Protocol) connecting AI assistants — **Claude Desktop**, **ChatGPT / Codex**, **Google Antigravity** and **VS Code (Codex, Claude Code)** — directly to your own DAW project on **macOS** (Apple Silicon & Intel) and **Windows 11 (x64)**:
+**Dada Vibe Connector 2.0** is a native local **MCP server** (Model Context Protocol) connecting AI assistants — **Claude Desktop**, **ChatGPT / Codex**, **Google Antigravity**, **Cherry Studio** and **VS Code (Codex, Claude Code)** — directly to your own DAW project on **macOS** (Apple Silicon & Intel) and **Windows 11 (x64)**:
 
 - **Logic Pro 12 & Logic Pro 13** *(macOS)*
-- **Ableton Live 12** *(macOS & Windows)*
-- **Bitwig Studio** *(macOS & Windows)*
-- **Steinberg Cubase & Steinberg Nuendo** *(macOS & Windows)*
-- **FL Studio 2025 / 2026** *(macOS & Windows)*
-- **REAPER 7.86+** *(macOS & Windows)*
-- **Avid Pro Tools** *(macOS & Windows)*
+- **Ableton Live 12** *(macOS & Windows 11)*
+- **Bitwig Studio** *(macOS & Windows 11)*
+- **Steinberg Cubase & Steinberg Nuendo** *(macOS & Windows 11)*
+- **FL Studio 2025 / 2026** *(macOS & Windows 11)*
+- **REAPER 7.86+** *(macOS & Windows 11)*
+- **Avid Pro Tools** *(macOS & Windows 11)*
 
 Write and edit MIDI & **MPE v1.0** (MIDI Polyphonic Expression), load instruments and presets, adjust native and third-party plug-in parameters in real units (Hz, dB, ms), draw automation, balance mixes, measure loudness (LUFS / true peak) and export audio. The Connector itself needs no cloud account — you listen, decide and direct.
 
 - Website: https://dadavibe.com/
-- What is MCP? DAW MCP server explained: https://dadavibe.com/mcp/
-- Setup guide: https://dadavibe.com/getting-started/
+- Buy (macOS €49 / Windows 11 €39, one-time): https://dadavibe.com/buy/
+- What is MCP? DAW MCP server on Windows 11 & Mac: https://dadavibe.com/mcp/
+- Setup guide (macOS & Windows 11): https://dadavibe.com/getting-started/
+- DAW MCP guides (Windows 11 & Mac): [FL Studio](https://dadavibe.com/fl-studio-mcp/) · [Ableton Live](https://dadavibe.com/ableton-mcp/) · [Cubase & Nuendo](https://dadavibe.com/cubase-mcp/) · [REAPER](https://dadavibe.com/reaper-mcp/) · [Pro Tools](https://dadavibe.com/pro-tools-mcp/) · [Bitwig Studio](https://dadavibe.com/bitwig-mcp/) · [Logic Pro (Mac)](https://dadavibe.com/logic/)
 - Release updates: https://dadavibe.com/updates/
 - Demos: https://www.youtube.com/@DadaVibeAi
 
@@ -72,7 +74,7 @@ Use text instructions, or voice when your MCP client supports it, to work direct
 - **macOS:** Apple Silicon or Intel Mac running **macOS 15.0 or later**, with one or more supported DAWs installed (`Logic Pro 12`, `Logic Pro 13`, `Ableton Live 12`, `Bitwig Studio`, `Cubase`, `Nuendo`, `FL Studio`, `REAPER 7.86+`, `Pro Tools`).
 - **Windows:** 64-bit **Windows 11 (x64)** with one or more supported DAWs installed (`Ableton Live 12`, `Bitwig Studio`, `Cubase`, `Nuendo`, `FL Studio`, `REAPER 7.86+`, `Pro Tools`).
 - **AI client:** **Claude Desktop**, **ChatGPT / Codex**, **Google Antigravity**, or **VS Code** (Codex / Claude Code).
-- **Dada Vibe Connector 2.0:** signed & Apple-notarized macOS `.pkg` installer (or signed Windows `.exe` installer). 7-day free trial with no card required; one-time licence purchase at https://dadavibe.com/buy/.
+- **Dada Vibe Connector 2.0:** signed & Apple-notarized macOS `.pkg` installer (or signed Windows 11 `.exe` installer). 7-day free trial with no card required; one-time licence purchase at https://dadavibe.com/buy/.
 
 ## Quick start
 

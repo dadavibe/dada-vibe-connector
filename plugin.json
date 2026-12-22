@@ -3,7 +3,7 @@
   "name": "dada-vibe-connector",
   "displayName": "Dada Vibe Connector",
   "version": "2.0.612",
-  "description": "Compose, mix, and master real songs directly inside Logic Pro, Ableton Live, FL Studio, Cubase, REAPER, Pro Tools, Bitwig, and Nuendo.",
+  "description": "Compose, mix, and master real songs on Windows 11 and macOS inside Ableton Live, FL Studio, Cubase, Nuendo, REAPER, Pro Tools, Bitwig, and Logic Pro (Mac).",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Compose a 20-bar Dark Punchy Boom Bap beat in Dm at 90 BPM in my open DAW, load matching instruments, balance the mix, and master it",
@@ -30,6 +30,10 @@
     "reaper",
     "pro-tools",
     "bitwig",
-    "nuendo"
+    "nuendo",
+    "mpe",
+    "windows",
+    "windows-11",
+    "macos"
   ]
 }

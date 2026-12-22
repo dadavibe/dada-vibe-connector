@@ -1,7 +1,7 @@
 {
   "name": "dada-vibe-connector",
   "version": "2.0.612",
-  "description": "Compose, arrange, mix, sidechain, and master music directly inside Logic Pro, Ableton Live, FL Studio, Cubase, REAPER, Pro Tools, Bitwig, and Nuendo.",
+  "description": "Compose, arrange, mix, sidechain, and master music on Windows 11 and macOS inside Ableton Live, FL Studio, Cubase, Nuendo, REAPER, Pro Tools, Bitwig, and Logic Pro (Mac).",
   "author": {
     "name": "Dada Vibe",
     "email": "info@dadavibe.com",
@@ -22,14 +22,17 @@
     "reaper",
     "pro-tools",
     "bitwig",
-    "nuendo"
+    "nuendo",
+    "windows",
+    "windows-11",
+    "macos"
   ],
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "interface": {
     "displayName": "Dada Vibe Connector",
-    "shortDescription": "Control DAWs with local AI",
-    "longDescription": "Dada Vibe Connector connects ChatGPT Desktop and Codex directly to your open DAW project on macOS and Windows 11 — supporting Logic Pro 12 & 13, Ableton Live, FL Studio, Cubase, REAPER, Pro Tools, Bitwig, and Nuendo. Compose multi-track MIDI and MPE v1.0 parts, match 3-axis synthesizer and acoustic sounds, adjust plug-in parameters in Hz/dB/ms, balance peak sections before mastering, and master to target LUFS. Requires the local Dada Vibe Connector 2.0 desktop app (7-day free trial at https://dadavibe.com/trial/?from=chatgpt-card).",
+    "shortDescription": "Control DAWs on Mac & Windows 11",
+    "longDescription": "Dada Vibe Connector connects ChatGPT Desktop and Codex directly to your open DAW project on macOS (8 DAWs: Logic Pro 12 & 13, Ableton Live, FL Studio, Cubase, Nuendo, REAPER, Pro Tools, Bitwig) and Windows 11 (7 DAWs: all except Logic Pro). Compose multi-track MIDI and MPE v1.0 parts, match 3-axis synthesizer and acoustic sounds, adjust plug-in parameters in Hz/dB/ms, balance peak sections before mastering, and master to target LUFS. Requires the local Dada Vibe Connector 2.0 desktop app (7-day free trial at https://dadavibe.com/trial/?from=chatgpt-card).",
     "developerName": "Leoš Pajer",
     "category": "Creativity",
     "capabilities": [
