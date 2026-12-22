@@ -12,7 +12,7 @@
 - **REAPER 7.86+** *(macOS & Windows)*
 - **Avid Pro Tools** *(macOS & Windows)*
 
-Write and edit MIDI & **MPE v1.0** (MIDI Polyphonic Expression), load instruments and presets, adjust native and third-party plug-in parameters in real units (Hz, dB, ms), draw automation, balance mixes, measure loudness (LUFS / true peak) and export audio. Zero cloud accounts, zero API keys inside the Connector — you listen, decide and direct.
+Write and edit MIDI & **MPE v1.0** (MIDI Polyphonic Expression), load instruments and presets, adjust native and third-party plug-in parameters in real units (Hz, dB, ms), draw automation, balance mixes, measure loudness (LUFS / true peak) and export audio. The Connector itself needs no cloud account — you listen, decide and direct.
 
 - Website: https://dadavibe.com/
 - What is MCP? DAW MCP server explained: https://dadavibe.com/mcp/

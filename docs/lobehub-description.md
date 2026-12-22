@@ -30,11 +30,15 @@ Create, repeat, split, join and organize clips/regions across full-song timeline
 
 Balance faders and panning, set up sidechain compression, measure integrated **LUFS** and **true peak (dBTP)** from captured audio, analyze reference tracks and export mixes or stems.
 
+### A growing toolset
+
+A large set of studio tools works behind the scenes, and new ones are added regularly. You just describe what you want in plain language.
+
 ### Self-contained native app
 
 - Signed & Apple-notarized macOS `.pkg` (universal Intel + Apple Silicon) and signed Windows `.exe` installer.
 - Bundled runtime — no separate Python, Node.js or compiler setup required.
-- One-click **Chameleon** MCP setup for Claude, ChatGPT / Codex, Google Antigravity and VS Code, with zero API keys inside the Connector.
+- One-click **Chameleon** MCP setup for Claude, ChatGPT / Codex, Google Antigravity and VS Code.
 - 7-day free trial with no payment card required; one-time licence purchase unlocks offline Ed25519 activation.
 
 ### Links
