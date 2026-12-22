@@ -18,21 +18,20 @@ Native local MCP connector for Logic Pro 12 & 13, Ableton Live, Bitwig Studio, C
 - **REAPER 7.86+** *(macOS & Windows)*
 - **Avid Pro Tools** *(macOS & Windows)*
 
-### MIDI & MPE v1.0 composition and editing
+### What it can do
 
-Generate and edit melodies, chord progressions, bass lines, guitar/string voicings and drum patterns across 35+ genre guides (including Hyperpop and Canzone italiana). Includes full **MMA MPE v1.0** recognition for 65+ MPE synthesizers (`Alchemy`, `Massive X`, `Pigments`, `Serum`, `Vital`, `Equator2`, `Surge XT`, `Diva`, `Wavetable`, `Drift`, `Meld`, `Padshop 2` and more) with per-note Pitch Bend, CC74 Slide, Channel Pressure and Lift velocity.
+Describe what you want in plain language and your AI assistant works directly in your open DAW session. You listen, decide and direct.
 
-### Arrangement, instruments, effects and automation
+- **Write music in 35+ genres** — melodies, chords, bass lines, arpeggios, guitar and string voicings and drum patterns, from electronic, pop, hip-hop and rock to orchestral, Hyperpop and Canzone italiana.
+- **Play expressively with MPE v1.0** — per-note pitch bend, slide, pressure and release velocity, with 65+ MPE synths recognized, including Alchemy, Massive X, Pigments, Serum, Vital and Diva.
+- **Edit what you already have** — change the pitch, timing, length and velocity of existing MIDI parts.
+- **Build the arrangement** — create, repeat, split, join and move clips and regions, name and colour tracks, and add song section markers.
+- **Control your plug-ins** — load stock and third-party instruments, effects and presets, and set their parameters in real units (Hz, dB, ms, %).
+- **Write automation** — curves, ramps and filter sweeps on tracks and plug-in parameters.
+- **Mix** — faders, panning, sends, buses and sidechain compression.
+- **Measure and export** — integrated LUFS and true peak, reference track analysis, full mixes and stems.
 
-Create, repeat, split, join and organize clips/regions across full-song timelines. Load DAW patches, stock synths and third-party plug-ins, set parameters in real units (**Hz, dB, ms**), configure Aux/return sends and write automation sweeps.
-
-### Mixing, LUFS measurement and export
-
-Balance faders and panning, set up sidechain compression, measure integrated **LUFS** and **true peak (dBTP)** from captured audio, analyze reference tracks and export mixes or stems.
-
-### A growing toolset
-
-A large set of studio tools works behind the scenes, and new ones are added regularly. You just describe what you want in plain language.
+**And much more.** These are just the highlights, and new features are added regularly.
 
 ### Self-contained native app
 
